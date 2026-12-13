@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minuman</title>
+<style>
+:root{--bg:#1b2a23;--fg:#fdf8ec;--pn:rgba(0,0,0,.24);--ac:#e8b84a;--cd:#fffdf6;--bk:#1f2a22;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a15;--cd:#ece7d8}}
+:root[data-theme=dark]{--bg:#101a15;--cd:#ece7d8}
+html{height:100%;background:var(--bg)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:15px/1.4 Georgia,'Palatino Linotype',serif}
+#shell{max-width:440px;margin:0 auto;min-height:100vh;box-sizing:border-box}
+@media(min-width:600px){#shell{margin:16px auto;min-height:calc(100vh - 32px);border:2px solid var(--ac);border-radius:20px;box-shadow:0 0 0 6px rgba(232,184,74,.12),0 10px 50px rgba(0,0,0,.55)}}
+#bar{display:flex;justify-content:flex-end;padding:8px 12px 0}
+#mt{margin:0;padding:6px 10px}
+#app{padding:4px 12px 16px}
+h1{font-size:30px;margin:8px 0}h2{font-size:20px;margin:4px 0}
+button{font:600 15px system-ui,sans-serif;border:0;border-radius:6px;padding:9px 14px;margin:3px;background:var(--ac);color:var(--bk);cursor:pointer}
+button.o{background:var(--pn);color:var(--fg)}
+input{font:16px system-ui,sans-serif;padding:9px;border-radius:6px;border:0;width:100%;box-sizing:border-box;margin:6px 0}
+.p{background:var(--pn);border-radius:8px;padding:9px 11px;margin:9px 0}
+.m{opacity:.85;font-size:13px}
+.ar{position:relative;width:100%;max-width:560px;aspect-ratio:4/5;margin:6px auto 12px;container-type:inline-size}
+.ar.sq{aspect-ratio:1/1}
+.pl{position:absolute;inset:0;width:100%;height:100%}
+.tb{filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.tbq{box-sizing:border-box;border:12px solid #3d1519;border-radius:16px;background:#216b46 url(assets/meja/kain-meja.svg);box-shadow:inset 0 0 0 2px rgba(232,184,74,.5),0 8px 10px rgba(0,0,0,.5)}
+.st{position:absolute;transform:translate(-50%,-50%);width:27%;text-align:center;font:600 10px/1.25 system-ui,sans-serif;font-size:max(9px,2.65cqw)}
+.sl{white-space:nowrap}
+.st.me{width:62%}
+.st.out{opacity:.5}
+.nm{background:var(--pn);border-radius:6px;padding:2px 6px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st.on .nm{outline:2px solid var(--ac)}
+.hd{display:flex;justify-content:center;margin-top:3px}
+.hd .c{width:20px;height:28px;margin:0 -5px}
+.c{display:inline-block;width:30px;height:42px;margin:0 -6px;vertical-align:top}
+.c img{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.c.f{background:var(--cd);color:#1f2a22;border-radius:5px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font:700 13px/1 Georgia,serif;box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.c.f i{font-style:normal;font-size:17px}
+.c.r{color:#c0281e}
+.mh .c{flex:none;width:calc(100%/7 - 9px);height:auto;aspect-ratio:5/7;margin:2px 4px}
+.mh .c.f{font-size:4.2cqw}
+.mh .c.f i{font-size:5.2cqw}
+.mh .c.u{font-size:4.8cqw}
+.mh .c.k{cursor:pointer;outline:2px solid var(--ac);transform:translateY(-6px)}
+.mh .c.d{opacity:.45}
+.mh .c.k.sg{outline:3px solid #1e8f40;transform:translateY(-14px)}
+.mh{display:flex;flex-wrap:wrap;justify-content:center;max-height:252px;overflow-y:auto;scrollbar-gutter:stable;padding-top:14px;container-type:inline-size}
+.so{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0 2px}
+.so .m{margin-right:2px}
+.so button.dy{padding:5px 9px;font-size:14px;line-height:1;width:auto;flex:none}
+.so button{margin:0;padding:5px 0;font-size:12px;width:74px;flex:none;text-align:center}
+.so button:not(.dy)+button.dy{margin-left:14px}
+.so button.sel{background:#1e8f40;color:#fff}
+.cn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font:600 12px/1.3 system-ui,sans-serif;width:40%}
+.tr{display:flex;flex-wrap:wrap;justify-content:center}
+.tr span{display:block;width:40px;width:min(40px,12.4cqw)}
+.tr .c{width:36px;height:50px;margin:1px 2px;width:min(36px,11cqw);height:min(50px,15.3cqw)}
+.tr .m{font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table{width:100%;border-collapse:collapse}td{padding:4px;border-bottom:1px solid rgba(255,255,255,.15)}
+.bt{font:600 12px system-ui,sans-serif;opacity:.8;margin:12px 0 5px}
+.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bg.g4{grid-template-columns:repeat(4,1fr)}
+.bg button,.rr button{margin:0;width:100%;min-height:46px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;box-sizing:border-box;background:var(--ac);color:var(--bk)}
+.bg button.ch{flex-direction:row}
+.bg button.sel{background:#1e8f40;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+button small{display:block;font:500 11px system-ui,sans-serif;opacity:.8}
+button:disabled{opacity:.35;cursor:default}
+.rr{display:grid;grid-template-columns:3fr 2fr;gap:6px;margin-top:6px}
+.rr input{margin:0;height:auto;min-height:46px;min-width:0}
+.bg.c1{grid-template-columns:1fr}
+.bg.c2{grid-template-columns:1fr 1fr}
+.bg.fl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px}
+.hr button{margin:0;padding:6px 10px;font-size:13px}
+td:nth-child(n+3){text-align:right;white-space:nowrap}
+.c.u{font:800 16px/1 system-ui,sans-serif;color:#fff;border:2px solid #fff;box-sizing:border-box}
+.c.u.w{text-shadow:0 1px 2px #000}
+.cc{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle;border:1px solid #fff}
+</style></head><body><div id="shell"><div id="bar"><button id="lv" class="o" hidden style="margin:0 6px 0 0;padding:6px 10px">Keluar room</button><button id="mt" class="o" title="Suara">🔊</button></div><div id="app"></div></div>
+<script src="assets/suara/sfx.js"></script>
+<script>
+const $=s=>document.querySelector(s),S='♠♥♦♣',NS=['Sekop','Hati','Wajik','Keriting'],R=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],
+CHS=[1,5,10,50,100,1000,10000,50000,100000],f=n=>Math.round(n).toLocaleString('id-ID'),
+cic=x=>`<svg width="20" height="20" style="vertical-align:middle;margin-right:3px"><use href="assets/chip/chips.svg#chip-${x>=1000?x/1000+'k':x}"/></svg>`,
+rnd=n=>Math.random()*n|0,sleep=t=>{const m=gen;return new Promise(r=>setTimeout(()=>m==gen&&r(),t))},
+sh=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},
+sf=n=>{try{SFX[n]()}catch(e){}},
+cf=(c,x='',a='')=>`<div class="c f ${c.s%3?'r':''} ${x}" ${a}>${R[c.v]}<i>${S[c.s]}</i></div>`,
+CB='<div class="c"><img src="assets/kartu/punggung-kartu.svg"></div>',
+SP={2:[[50,15]],3:[[17,42],[83,42]],4:[[16,52],[50,14],[84,52]],5:[[16,58],[33,15],[67,15],[84,58]],6:[[16,62],[16,30],[50,13],[84,30],[84,62]]},
+pos=(k,s,N)=>{const t=(k-s+N)%N;return t?SP[N][t-1]:[50,86]};
+let scr='home',net=0,me=0,nm=[],srv=0,err='',last='',myn='',cfg={ch:100,k:5,md:'mn',bn:0,ur:'hs',xw:16,sk:0,nc:0,hp:1,np:2},ses=0,g=null,P=[],gen=0;
+
+/* ---------- Layar menu ---------- */
+const home=()=>`<h1>♠ Minuman ♦</h1><p class="m">Game kartu taruhan chip. Main sendiri melawan bot bandar, atau bersama 2 sampai 6 pemain di jaringan yang sama.</p><div class="p">Namamu<input id="nm" maxlength="13" placeholder="Nama kamu" value="${myn}"></div><div class="bg c1"><button data-a="ss">Main sendiri (lawan bot)</button></div>`+
+(srv?`<div class="p">Mode jaringan lokal (LAN)<div class="bg c2" style="margin-top:6px"><button data-a="hh">Buat room</button><button data-a="jn">Gabung room</button></div></div>`:`<p class="m">Untuk main bersama: jalankan jalankan.bat (atau python server.py), lalu buka alamat yang tampil di semua perangkat.</p>`)+(err?`<p class="m">${err}</p>`:'');
+const nct=()=>`<div class="p"><b>Taruhan</b><div class="bg c2" style="margin-top:6px"><button class="${cfg.nc?'o':'sel'}" data-a="nc" data-i="0">Pakai chip</button><button class="${cfg.nc?'sel':'o'}" data-a="nc" data-i="1">Tanpa chip</button></div><p class="m" style="margin:6px 0 0">${cfg.nc?'Tanpa chip: tidak ada taruhan, pot, maupun chip. Pemenang ditentukan dari hasil permainan saja.':'Tiap pemain mulai dengan chip dan bertaruh sebelum bermain.'}</p></div>`,
+ncb=()=>`<div class="bg c1" style="margin-top:8px"><button data-a="cn">Lanjut</button></div><div class="bg c1" style="margin-top:8px"><button class="o" data-a="bk">${net?'Kembali (tutup room)':'Kembali'}</button></div>`;
+const chipsV=()=>`<h2>Chip dan taruhan</h2>`+(net?`<div class="p">Di room: <b>${rm().join(', ')||'-'}</b> (${rm().length}/6). Teman membuka http://${location.host} lalu memilih Gabung room.${cfg.hp&&rm().length<2?' Jika sendirian, kamu melawan bot bandar.':''}</div>`:'')+(net=='h'?hpb():'')+(net?'':npb())+nct()+(cfg.nc?ncb():`<div class="p"><b>Chip awal tiap pemain</b>, saat ini ${f(cfg.ch)} (10 sampai 5.000.000)</div><div class="bt">Tambah chip (masuk ke kolom jumlah, belum dikonfirmasi)</div><div class="bg">${CHS.map(c=>`<button class="ch" data-add="${c}" data-to="ci">${cic(c)}+${f(c)}</button>`).join('')}</div><div class="bt">Atur cepat</div><div class="bg">${[1000,5000,10000,50000,100000,500000,1000000,5000000].map(c=>`<button data-fill="${c}" data-to="ci"${cfg.ch==c?' class="sel"':''}>${f(c)}</button>`).join('')}<button data-fill="" data-to="ci">Hapus</button></div><div class="bt">Jumlah chip awal</div><div class="rr"><input id="ci" type="number" inputmode="numeric" min="10" max="5000000" step="1" data-cap="5000000" value="${cfg.ch}" placeholder="Jumlah chip"><button data-a="cs">Konfirmasi dan Lanjut</button></div><div class="m" id="cih">Tiap pemain mulai dengan ${f(cfg.ch)} chip.</div><div class="bg" style="grid-template-columns:1fr;margin-top:8px"><button data-a="bk">${net?'Kembali (tutup room)':'Kembali'}</button></div>`);
+const T=()=>Math.max(52,(P.length||Math.max(2,nm.length,net?0:cfg.np))*cfg.k);
+const kinfo=()=>cfg.md=='uno'?`Kartu dibagi: ${(P.length||Math.max(2,nm.length,net?0:cfg.np))*cfg.k}. Kartu dimainkan: ${unNs()} set (${unNs()*us()} kartu; 1 set = ${cfg.ur=='of'||!cfg.xw?'108 kartu standar':'108 standar'+[8,16,24].filter(x=>x<=cfg.xw).map(x=>' + 4 kartu +'+x).join('')}). Set bertambah jika kartu yang dibagi lebih dari setengah set. Tumpukan ambil tidak terbatas, dikocok ulang jika habis.`:`Kartu dimainkan: ${T()} (${T()<=52?'1 pack':T()<=104?'1 pack + kartu kembar, tiap kartu maksimal 2':'2 pack + kartu acak berbeda'}).`;
+const modeV=()=>`<h2>Pilih mode</h2>`+(P.length&&!cfg.nc?`<div class="p">Chip sekarang: ${P.map(p=>p.n+' '+f(p.c)).join(', ')}</div>`:'')+`<div class="bg c2">${MD.map(([k,n])=>`<button class="${cfg.md==k?'sel':'o'}" data-a="md" data-i="${k}">${n}</button>`).join('')}</div>${cfg.md=='uno'?unRu():''}<div class="p"${cfg.md=='bj'||cfg.md=='pk'||cfg.md=='f41'||cfg.md=='fd'||cfg.md=='hs'?' hidden':''}><b>Jumlah kartu awal per pemain</b> (1 sampai 25)<div class="bt">Atur cepat</div><div class="bg g4">${[1,3,5,7,10,15,20,25].map(n=>`<button data-fill="${n}" data-to="ck"${cfg.k==n?' class="sel"':''}>${n}</button>`).join('')}</div><div class="bt">Jumlah kartu</div><input id="ck" type="number" inputmode="numeric" min="1" max="25" step="1" data-cap="25" value="${cfg.k}" placeholder="1 sampai 25"><div class="m" id="ckh"></div></div><div class="bg fl" style="margin-top:10px">${P.length?'':'<button class="o" data-a="bm">Kembali</button>'}<button style="background:#c0392b;color:#fff" data-a="rst">Mulai dari awal</button><button data-a="st">Mulai sesi</button></div>`;
+
+/* ---------- Layar permainan ---------- */
+const seat=(q,k,s,N)=>{const[x,y]=pos(k,s,N),n=g.md=='f41'&&q.h.length>4?4:q.h.length,st=q.f?' · mundur':(g.fin&&g.fin.includes(q))?' · juara '+(g.fin.indexOf(q)+1):q.a?' · all in':'';
+ return`<div class="st${k==s?' me':''}${g.cur==q&&!g.res?' on':''}${q.f?' out':''}" style="left:${x}%;top:${y}%"><div class="nm">${q.n}${k==s?' (kamu)':''}</div>${k==s?`${g.nc?'':`<div class="sl">${f(q.c)} chip · taruhan ${f(q.b)}</div>`}<div class="sl">${n} kartu${st}</div>`:`${g.nc?'':`<div class="sl">${f(q.c)} chip</div><div class="sl">taruhan ${f(q.b)}</div>`}<div class="sl">${n} kartu${st}</div><div class="hd">${CB.repeat(Math.min(n,6))}</div>`}</div>`};
+const cen=()=>`<div class="cn">${g.nc?'':`<b>Pot ${f(P.reduce((a,p)=>a+p.b,0))}</b>`}${g.cx||''}${g.pile.length?`<div class="m">Tumpukan: ${g.pile.length} kartu</div>`:''}${g.tr.length?`<div class="tr">${g.tr.map(x=>`<span>${cf(x.c)}<div class="m">${x.p.n}</div></span>`).join('')}</div>`:''}</div>`;
+const betUI=(p,w)=>{const d=Math.min(w.hi-p.b,p.c),o=d>0||w.r==2,mx=p.c-d,ls=w.r==1&&p.b<w.hi?Math.round(p.b/4):p.b,pot=P.reduce((a,q)=>a+q.b,0),
+ sb=(t,s)=>s?`${t}<small>${s}</small>`:t,
+ qk=mx<2?'':[['½ Pot',pot/2],['Pot',pot],['2× Pot',pot*2]].map(([l,v])=>{v=Math.min(mx-1,Math.max(1,Math.round(v)));return`<button class="o" data-fill="${v}">${l}<small>${f(v)}</small></button>`}).join('')+`<button class="o" data-fill="">Hapus</button>`,
+ ak=`<div class="bt">Aksi</div><div class="bg">`+(o?`<button class="o" data-a="fo" data-loss="${ls}">${sb('Mundur',w.r==1&&d>0?'rugi 1/4':'')}</button><button data-a="ca">${d?sb('Call',f(d)):'Check'}</button>`:`<button class="o" disabled>Mundur</button><button disabled>Check</button>`)+`<button data-a="al">${sb('All in',f(p.c))}</button></div>`+(o?'':`<div class="m" style="margin-top:5px">Belum ada taruhan untuk disamakan, jadi buka dengan raise atau all in.</div>`),
+ rz=mx<2?`<div class="m" style="margin-top:8px">Chip tidak cukup untuk raise. Pilih Call atau All in.</div>`:
+ `<div class="bt">Raise: pilih chip (masuk ke kolom jumlah, belum dikirim)</div><div class="bg">${CHS.map(x=>`<button class="o ch" data-add="${x}">${cic(x)}+${f(x)}</button>`).join('')}</div><div class="bt">Raise: jumlah dan konfirmasi</div><div class="bg g4">${qk}</div><div class="rr"><input id="cr" type="number" inputmode="numeric" min="1" max="${mx}" step="1" data-cap="${mx-1}" data-d="${d}" data-b="${p.b}" placeholder="Jumlah raise"><button data-a="cr">Konfirmasi Raise</button></div><div class="m" id="crh">Isi jumlah raise, lalu tekan Konfirmasi Raise. Maksimal ${f(mx-1)}, lebih dari itu dihitung all in.</div>`;
+ return`<div class="p"><b>Tentukan taruhanmu, tidak perlu menunggu giliran.</b> Tertinggi ${f(w.hi)}, taruhanmu ${f(p.b)}.`+ak+rz+`</div>`};
+const playV=s=>{if(s<0)return spectV();const b=g.bw&&g.bw[s],o=g.w;if(b)g.w=b;try{return({bj:bjV,pk:pkV,uno:unV,f41:f4V,fd:fdV,hs:hsV}[g.md]||playM)(s)}finally{g.w=o}},playM=s=>{const N=P.length,p=P[s],w=g.w&&g.w.pid==s?g.w:0,res=g.res;
+ const ord=hord(p);
+ const hand=ord.map(i=>{const c=p.h[i],ok=w&&w.t=='c'&&(w.s<0||c.s==w.s);return cf(c,ok?'k':'d',ok?`data-a="pl" data-i="${i}"`:'')}).join('');
+ let h=`<div class="m hr"><span>Sesi ${ses}, mode Minuman</span>${ish(s)?'<button class="o" data-a="rst">Reset sesi</button>':''}</div><div class="ar${N==2?' sq':''}">${N==2?'<div class="pl tbq"></div>':'<img class="pl tb" src="assets/meja/meja-casino.svg">'}${P.map((q,k)=>seat(q,k,s,N)).join('')}${cen()}</div>`+
+ `<div class="m" style="text-align:center;min-height:18px">${g.msg||''}</div>${soM(p)}<div class="mh">${hand}</div>`;
+ if(w&&w.t=='b')h+=betUI(p,w);
+ if(w&&w.t=='c')h+=`<div class="p"><b>${w.s<0?'Kamu memimpin: keluarkan kartu bebas.':'Ikuti bentuk '+S[w.s]+'.'}</b></div>`;
+ if(w)h+='<b hidden data-w="1"></b>';
+ if(res){const won=g.nc?!!res.rows.find(r=>r.p==p).won:res.rows.find(r=>r.p==p).win>0;
+  h+=`<div class="p"><h2>${res.dead.length?'Permainan selesai':'Sesi '+ses+' selesai'}</h2><table>${res.rows.map(r=>`<tr><td>${r.r}</td><td>${r.p.n}</td>${g.nc?'':`<td>+${f(r.win)}</td><td>${f(r.p.c)} chip</td>`}</tr>`).join('')}</table><p class="m">${g.nc?'':'Total pot '+f(res.pot)+'.'}${res.dead.length?' '+res.dead.join(', ')+' kehabisan chip.':''}</p>`+(ish(s)?`<div class="bg ${res.dead.length?'c1':'c2'}">${res.dead.length?'<button data-a="nr">Lihat peringkat akhir</button>':'<button class="o" data-a="nx">Ganti mode</button><button data-a="ct">Lanjut</button>'}</div>`:'<p class="m">Menunggu host.</p>')+`</div><b hidden id="sr" data-v="${won?'menang':'kalah'}"></b>`}
+ return h+`<b hidden id="sn" data-n="${g.sn}" data-e="${g.se||''}"></b>`};
+const rm=()=>nm.filter((n,i)=>n&&(i>0||cfg.hp)),
+hpb=()=>`<div class="p"><b>Pembuat room</b><div class="bg c2" style="margin-top:6px"><button class="${cfg.hp?'sel':'o'}" data-a="hp" data-i="1">Ikut bermain</button><button class="${cfg.hp?'o':'sel'}" data-a="hp" data-i="0">Tidak ikut</button></div><p class="m" style="margin:6px 0 0">${cfg.hp?'Kamu bermain bersama pemain lain.':'Kamu hanya mengatur room: memulai sesi, ganti mode, dan melihat meja. Kartumu tidak dibagikan.'}</p></div>`;
+const npb=()=>`<div class="p"><b>Jumlah pemain</b> (kamu + bot)<div class="bg" style="margin-top:6px;grid-template-columns:repeat(5,1fr)">${[2,3,4,5,6].map(n=>`<button class="${cfg.np==n?'sel':'o'}" data-a="np" data-i="${n}">${n}</button>`).join('')}</div><p class="m" style="margin:6px 0 0">Kamu bermain melawan ${cfg.np-1} bot${cfg.np==2?' bandar':''}.</p></div>`;
+const ish=s=>s<0||!!(P[s]&&P[s].pid==0),hsx=()=>P.length?P.findIndex(p=>p.pid==0):0;
+const spectV=()=>{const t={bj:'Blackjack',pk:"Texas Hold'em",uno:'Uno',f41:'41',fd:'Five Card Draw',hs:'High State'}[g.md]||'Minuman';
+ return arn(-1,t)+'<div class="m" style="text-align:center">Kamu tidak ikut bermain, hanya mengatur room.</div>'+(g.res?resH(-1,g.md=='bj'||g.md=='f41'?rvH():g.md=='pk'&&g.sd?pkRv():g.md=='fd'&&g.sd?fdRv():g.md=='hs'?hsX():''):'')+ftr()};
+const rankV=s=>{let rk=0,pv=null;const rows=[...P].sort((a,b)=>b.c-a.c).map((p,i)=>{if(p.c!==pv){rk=i+1;pv=p.c}return`<tr><td>${rk}</td><td>${p.n}${p===P[s]?' (kamu)':''}</td><td>${f(p.c)} chip</td></tr>`}).join(''),dead=P.filter(p=>!p.c).map(p=>p.n).join(', ');
+ return`<h1>Peringkat akhir</h1><p class="m">Permainan selesai${dead?', '+dead+' kehabisan chip':''}. Peringkat diurutkan dari jumlah chip terbanyak.</p><div class="p"><table>${rows}</table></div>`+(ish(s)?'<div class="bg c1"><button data-a="nr">Main dari awal</button></div>':'<p class="m">Menunggu host.</p>')};
+const view=s=>scr=='home'?home():scr=='chips'?chipsV():scr=='mode'?modeV():scr=='rank'?rankV(s):playV(s);
+
+/* ---------- Mesin permainan (jalan di host / perangkat sendiri) ---------- */
+const say=(t,e)=>{if(t!=null)g.msg=t;if(e){g.se=e;g.sn++}render()};
+const ask=(p,w)=>new Promise(res=>{g.w={...w,pid:P.indexOf(p),res};g.cur=p;render()});
+const ans=(pid,v)=>{const b=g&&g.bw&&g.bw[pid];if(b){delete g.bw[pid];b.res(v);return}const w=g&&g.w;if(!w||w.pid!=pid)return;g.w=null;w.res(v)};
+const pay=(p,n)=>{n=Math.max(0,Math.min(n,p.c));p.c-=n;p.b+=n;if(!p.c)p.a=1};
+const deck=n=>{const fl=()=>{const a=[];for(let s=0;s<4;s++)for(let v=0;v<13;v++)a.push({s,v});return a};
+ let d=fl(),l=Math.max(52,n*cfg.k)-52;while(l>0){const k=Math.min(l,52);d.push(...sh(fl()).slice(0,k));l-=k}return sh(d)};
+const take=(p,c)=>(p.h.splice(p.h.indexOf(c),1),c);
+function botAct(p,r,hi){
+ const d=Math.min(hi-p.b,p.c),x=Math.max(1,Math.round(p.c*.08)),
+ s=r==2?(g.md=='bj'?Math.max(0,Math.min(1,(bt(p.h)-8)/13)):g.md=='uno'?.5:g.md=='f41'?f4S(p.h):g.md=='fd'?fdS(p.h):g.md=='pk'?pkStr(p):g.md=='hs'?p.h.reduce((a,c)=>a+hsPw(c),0)/p.h.length/13:p.h.reduce((a,c)=>a+c.v,0)/p.h.length/12):.2+Math.random()*.6;
+ if(r==1&&hi==0)return{k:'raise',x};
+ if(d>0&&d>=p.c*.5&&s<.5&&Math.random()<.7)return{k:'fold'};
+ if(d>=p.c)return{k:'allin'};
+ if(Math.random()<s*.35&&p.c>d+x)return{k:'raise',x};
+ return{k:'call'}}
+function botLead(p){const n=[0,0,0,0];p.h.forEach(c=>n[c.s]++);const s=n.indexOf(Math.max(...n));
+ return take(p,p.h.filter(c=>c.s==s).sort((a,b)=>b.v-a.v)[0])}
+const botFollow=(p,s)=>take(p,p.h.filter(c=>c.s==s).sort((a,b)=>a.v-b.v)[0]);
+async function bet(r,lb){if(g.nc)return;
+ say(lb||(r==1?'Taruhan awal: pasang taruhan sebelum kartu dibagi':'Taruhan kedua: kartu sudah dibagi'));
+ await new Promise(done=>{
+  let ac=new Set(),fin=0;const bz=new Set(),hv=()=>Math.max(...P.map(x=>x.b));
+  g.bw={};g.cur=null;
+  const need=p=>!p.f&&!p.a&&!(ac.has(p)&&p.b==hv()),
+  over=()=>{const L=P.filter(x=>!x.f);return L.length<2||L.every(x=>x.a||(ac.has(x)&&x.b==hv()))||(L.filter(x=>!x.a).length<2&&L.every(x=>x.a||x.b>=hv()))},
+  xcf=p=>g.md=='fd'&&r==2&&!p.xd&&p.h.length==5,
+  act=async(p,a)=>{
+   if(fin||!need(p))return;
+   if((a.k=='swap'||a.k=='stay')&&!xcf(p))return;
+   delete g.bw[P.indexOf(p)];
+   if(a.k=='swap'||a.k=='stay'){
+    bz.add(p);const ix=a.k=='swap'?[...new Set(a.ix||[])].filter(i=>i>=0&&i<p.h.length):[];
+    await fdSwap(p,ix);p.xd=1;say(p.n+(ix.length?' menukar '+ix.length+' kartu':' stay (tidak menukar kartu)'),'kartu');
+    bz.delete(p);sync();return}
+   const hi=hv(),d=hi-p.b;let t,e='chip';
+   if(a.k=='fold'){const l=(r==1&&p.b<hi)?Math.round(p.b/4):p.b;p.c+=p.b-l;p.b=l;p.f=1;t='mundur';e='fold'}
+   else if(a.k=='call'){pay(p,d);t=d?'call '+f(d):'check'}
+   else if(a.k=='raise'){pay(p,d+a.x);t='raise +'+f(a.x)}
+   else{pay(p,p.c);t='all in';e='allin'}
+   ac.add(p);if(p.b>hi)ac=new Set([p]);
+   say(p.n+': '+t+(p.a&&a.k!='allin'?' (all in)':''),e);sync()},
+  run=async p=>{bz.add(p);await sleep(900+rnd(1800));
+   if(fin||!need(p)){bz.delete(p);return}
+   if(xcf(p)){const ix=fdBot(p);await fdSwap(p,ix);p.xd=1;say(p.n+(ix.length?' menukar '+ix.length+' kartu':' stay (tidak menukar kartu)'),'kartu');await sleep(900)}
+   if(fin||!need(p)){bz.delete(p);return}
+   const a=botAct(p,r,hv());bz.delete(p);act(p,a)},
+  sync=()=>{
+   if(fin)return;
+   if(over()){fin=1;g.bw={};g.cur=null;done();return}
+   const hi=hv();
+   P.forEach((p,i)=>{
+    if(!need(p)){delete g.bw[i];return}
+    if(bz.has(p))return;
+    p.xt=1;
+    if(p.bot){run(p);return}
+    const xc=xcf(p)?1:0,w=g.bw[i];
+    if(w){w.hi=hi;w.xc=xc}else g.bw[i]={t:'b',r,hi,xc,xm:0,sel:[],pid:i,res:a=>act(p,a)}});
+   render()};
+  sync()});
+ g.cur=null}
+function mnFree(ps,s,pl,lk){
+ return new Promise(res=>{
+  const ac=new Set(),id=p=>P.indexOf(p);let dq=Promise.resolve();
+  g.bw={};g.cur=null;
+  const chk=()=>{if(ac.size>=ps.length){g.bw={};res()}},
+  put=(p,c)=>{if(ac.has(p))return;ac.add(p);delete g.bw[id(p)];pl.push({p,c});say(null,'kartu');chk()},
+  pm=async p=>{
+   if(p.bot){await sleep(900+rnd(1800));if(ac.has(p))return;put(p,botFollow(p,s));return}
+   g.bw[id(p)]={t:'c',s,pid:id(p),res:c=>put(p,c)};render()},
+  go=p=>{
+   if(p.h.some(c=>c.s==s))return pm(p);
+   dq=dq.then(async()=>{
+    let ok=false;
+    while(!ok&&g.pile.length){const c=g.pile.pop();p.h.push(c);ok=c.s==s;say(p.n+' mengambil kartu dari tumpukan','kartu');await sleep(500)}
+    if(!ok){lk.push(p);ac.add(p);chk();return}
+    pm(p)})};
+  ps.forEach(go);chk()})}
+async function play(){
+ const A=P.filter(p=>!p.f),fin=[],left=()=>A.filter(p=>p.h.length);let lead=null,first=1,t=0;g.fin=fin;
+ while(left().length>1&&t++<5000){
+  const pl=[],lk=[];g.tr=pl;let s;
+  if(first){const ss=[...new Set(left().flatMap(p=>p.h.map(c=>c.s)))];s=ss[rnd(ss.length)];g.cur=null;say('Sistem mengundi bentuk pertama: '+S[s]+' '+NS[s]+'. Semua pemain mengeluarkan bentuk ini.','kocok');await sleep(1800)}
+  else{g.cur=lead;say(lead.n+' memimpin');
+   const c0=lead.bot?(await sleep(1000),botLead(lead)):await ask(lead,{t:'c',s:-1});s=c0.s;
+   pl.push({p:lead,c:c0});say(null,'kartu');await sleep(600)}
+  const li=lead?A.indexOf(lead):-1;first=0;
+  const ps=A.map((_,j)=>A[(li+1+j)%A.length]).filter(p=>p.h.length&&p!==lead);
+  await mnFree(ps,s,pl,lk);g.cur=null;
+  say('Semua pemain sudah mengeluarkan kartu. Lihat kartu di meja...');await sleep(3000);
+  if(lk.length){sh(lk);sh(pl.map(x=>x.c)).forEach((c,i)=>lk[i%lk.length].h.push(c));say('Tumpukan habis: '+lk.map(x=>x.n).join(', ')+' mengambil semua kartu di meja','kocok')}
+  sh(pl).sort((a,b)=>b.c.v-a.c.v);
+  pl.forEach(x=>{if(!x.p.h.length&&!fin.includes(x.p))fin.push(x.p)});
+  if(!lk.length)say(pl[0].p.n+' menang trik dengan '+R[pl[0].c.v]+S[pl[0].c.s]);
+  lead=(pl.find(x=>x.p.h.length)||{}).p||left()[0];await sleep(1400)}
+ g.tr=[];left().sort((a,b)=>a.h.length-b.h.length).forEach(p=>fin.push(p));return fin}
+async function run(){
+ ses++;scr='play';g={nc:!!cfg.nc,tr:[],pile:[],w:null,msg:'',res:null,sn:0,se:'',cur:null};
+ P.forEach(p=>Object.assign(p,{b:0,f:0,a:0,h:[]}));render();
+ await bet(1);const L=()=>P.filter(p=>!p.f);let fin=L();
+ if(L().length>1){g.pile=deck(L().length);say('Bandar mengocok kartu','kocok');await sleep(1200);await dealAll(L(),cfg.k,cfg.k>5?1000:2000,p=>'Bandar membagikan kartu ke '+p.n,()=>g.pile.pop());say('Semua kartu sudah dibagikan ('+cfg.k+' kartu per pemain)');await sleep(900);await bet(2);fin=L()}
+ if(L().length>1){say('Mulai bermain. Habiskan kartumu lebih dulu!');await sleep(900);fin=await play()}
+ payout(fin)}
+function payout(fin){
+ const pot=P.reduce((a,p)=>a+p.b,0),m=fin.length,Sh=PS(m);let gv=0;
+ fin.forEach((p,i)=>{p.win=Math.floor(pot*(Sh[i]||0));gv+=p.win});fin[0].win+=pot-gv;
+ const rows=[...fin.map((p,i)=>({p,win:p.win,r:'Juara '+(i+1),won:i==0})),...P.filter(p=>p.f).map(p=>({p,win:0,r:'Mundur'}))];
+ rows.forEach(x=>x.p.c+=x.win);
+ g.res={rows,pot,dead:P.filter(p=>!p.c).map(p=>p.n)};g.cur=null;g.w=null;render()}
+
+/* ---------- Aksi (dari klik lokal atau kiriman tamu lewat server) ---------- */
+const nmv=()=>(($('#nm')?$('#nm').value.trim():'')||myn).slice(0,13);
+const post=(p,b)=>fetch('/api/'+p,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
+const get=p=>fetch('/api/'+p).then(r=>r.json());
+const bw=pid=>{const w=g&&g.bw&&g.bw[pid];return w&&w.t=='b'?w:0},gw=p=>(g&&g.bw&&g.bw[p])||(g&&g.w&&g.w.pid==p&&g.w)||0;
+const A={
+ ss:()=>{myn=nmv();net=0;nm=[myn||'Pemain'];err='';scr='chips'},
+ np:i=>{const n=+i;if(scr=='chips'&&!net&&!P.length&&n>=2&&n<=6)cfg.np=n},
+ hh:()=>{myn=nmv();post('host',{name:myn}).then(d=>{post('hostplay',{play:cfg.hp});net='h';nm=[d.name];myn=d.name;scr='chips';render()})},
+ jn:()=>{myn=nmv();post('join',{name:myn}).then(d=>{if(d.err)err=d.err;else{net='g';me=d.pid;last=''}render()})},
+ cs:i=>{const n=Math.floor(+i);if(scr=='chips'&&n>=10&&n<=5000000){cfg.ch=n;scr='mode'}},bk:()=>{if(net&&!confirm('Kembali ke menu awal? Room akan ditinggalkan dan teman harus gabung ulang.'))return;if(net=='h')post('close',{});net=0;nm=[];P=[];ses=0;g=null;scr='home'},
+ bm:()=>{if(scr=='mode'&&!P.length)scr='chips'},
+ st:()=>{if(scr!='mode')return;if(!P.length){P=nm.map((n,i)=>n?{n,bot:0,c:cfg.ch,pid:i}:null).filter(p=>p&&(p.pid>0||cfg.hp||net!='h'));if(!P.length){alert('Belum ada pemain lain di room. Tunggu teman bergabung, atau pilih Ikut bermain.');return}if(!net){const k=Math.max(2,Math.min(6,cfg.np));for(let b=P.length;b<k;b++)P.push({n:k==2?'Bot Bandar':'Bot '+b,bot:1,c:cfg.ch})}else if(P.length<2)P.push({n:'Bot Bandar',bot:1,c:cfg.ch})}({bj:runBJ,pk:runPK,uno:runUN,f41:run41,fd:runFD,hs:runHS}[cfg.md]||run)()},
+ nx:()=>{if(g&&g.res&&!g.res.dead.length){scr='mode';g=null}},
+ nr:()=>{if(!(g&&g.res))return;if(scr=='play'&&g.res.dead.length){scr='rank';return}P=[];ses=0;cfg.bn=0;g=null;scr=net?'chips':'home'},
+ rst:()=>{if(!confirm('Reset sesi dan mulai dari awal? Semua chip dan kartu pemain akan dihapus.'))return;gen++;g=null;P=[];ses=0;cfg.ch=100;cfg.k=5;cfg.bn=0;cfg.ur='hs';cfg.xw=16;cfg.sk=0;cfg.nc=0;err='';lsn=-1;scr=net?'chips':'home'},
+ fo:(i,p)=>{const w=bw(p);if(w&&(w.r==2||w.hi>P[p].b))ans(p,{k:'fold'})},
+ ca:(i,p)=>{const w=bw(p);if(w&&(w.r==2||w.hi>P[p].b))ans(p,{k:'call'})},
+ al:(i,p)=>{if(bw(p))ans(p,{k:'allin'})},
+ cr:(i,p)=>{const w=bw(p);if(!w)return;const q=P[p],d=Math.min(w.hi-q.b,q.c),mx=q.c-d,x=Math.floor(+i);if(!(mx>0&&x>=1))return;ans(p,x>=mx?{k:'allin'}:{k:'raise',x})},
+ pl:(i,p)=>{const w=gw(p);if(!w||w.t!='c')return;const c=P[p].h[+i];if(!c||(w.s>=0&&c.s!=w.s))return;P[p].h.splice(+i,1);if(g.bw&&g.bw[p]===w)delete g.bw[p];else g.w=null;w.res(c)}
+};
+const GA=['fo','ca','al','cr','pl','jh','js','pf','pc','pa','pr','up','ux','uc','ud','um','ut','uk','so','sa','fs','fk','fx','fe','dt','dx','gx','gs','hl','hk','hps','hb','hn'];
+
+/* ---------- Mode baru: Blackjack, Poker (Texas Hold'em), Uno ---------- */
+const MD=[['mn','Minuman'],['bj','Blackjack'],['pk',"Texas Hold'em"],['uno','Uno'],['f41','41'],['fd','Five Card Draw'],['hs','High State']],
+MI={mn:'Ikuti bentuk kartu pemimpin dan habiskan kartumu lebih dulu.',
+ bj:'Pemain saling melawan: jumlah kartu paling dekat 21 (tanpa lewat) menang. Jika sama, hadiah dibagi rata. Solo: melawan bot bandar. Taruhan hanya sekali, sebelum kartu dibagi. Kartu awal 2, lalu pilih hit (ambil kartu) atau stay (cukup).',
+ pk:"Texas Hold'em: 2 kartu pribadi dan 5 kartu bersama. Sebelum kartu dibagi, tiap pemain menentukan sendiri taruhan awalnya (tidak ada blind otomatis). Kartu dibagikan bergiliran sehingga tiap pemain menerima satu kartu setiap 2 detik, dan 5 kartu bersama dibuka satu per satu dengan jeda 2 detik. Taruhan tiap tahap (preflop, flop, turn, river) tanpa giliran: semua pemain boleh check, call, raise, all in, atau mundur kapan saja.",
+ uno:'Habiskan kartumu lebih dulu, hadiah dibagi menurut peringkat seperti Minuman. Tidak perlu menekan tombol UNO. Pilih aturan official atau house rules di bawah.',
+ f41:'Tiap pemain mendapat 4 kartu. Kartu bergulir melingkar: ambil kartu dari pemain sebelumnya atau dari tumpukan, simpan lalu buang 1 kartu atau langsung oper. Setelah tumpukan habis, pemain dengan 4 kartu satu bentuk yang total nilainya 41 (As = 11) atau terdekat menang. Jika hanya 2 pemain, kartu buangan tidak bisa diambil lawan. Pemain boleh mengakhiri permainan kapan saja jika 4 kartunya satu bentuk, ada As, dan totalnya minimal 20.',
+ fd:'Tiap pemain mendapat 5 kartu. Setelah kartu dibagikan ada ronde taruhan biasa (check, raise, mundur, all in) dengan tambahan tombol Ganti kartu. Ganti kartu hanya boleh satu kali (buang sebagian kartu dan ambil kartu baru sebanyak yang dibuang), dan setelah melihat kartu baru pemain masih boleh bertaruh. Memilih Stay berarti tidak mengganti kartu dan kesempatan itu habis. Kombinasi 5 kartu terbaik menang dengan urutan poker.',
+ hs:'Kartu dibagi rata (1 set dibagi jumlah pemain, tambah set sampai tiap pemain dapat minimal 25 kartu). Semua pemain bebas mengeluarkan 1 kartu tanpa urutan, yang tertinggi memimpin. Urutan kekuatan: 2, As, K, Q, J, 10 sampai 3. Pemimpin mengeluarkan kartu sepower sebanyak apa pun, lalu pemain lain bebas membalas tanpa urutan dengan jumlah sama dan power lebih tinggi, atau pass. Kartu 2 bisa dibom (siapa cepat dia dapat) dengan kartu berurutan sejenis tanpa kartu 2; yang terbom kalah. Permainan lanjut sampai tersisa 1 pemain yang masih punya kartu.'},
+us=()=>cfg.ur=='of'?108:108+cfg.xw/2,DLY=2000,
+unNs=()=>Math.max(1,Math.ceil((P.length||Math.max(2,nm.length,net?0:cfg.np))*cfg.k/(us()/2))),
+fl52=()=>{const a=[];for(let s=0;s<4;s++)for(let v=0;v<13;v++)a.push({s,v});return a},
+dk=()=>sh(fl52()),
+unRf=()=>{if(g.of){const d=sh(g.dp.splice(0));return d.length?d:sh(usd(1,0).filter(c=>/^\d$/.test(c.t)))}
+ const per=g.ns*4,hd={},d=usd(g.ns,g.xw).filter(c=>!(c.c==4&&c.t[0]=='+'));
+ P.forEach(p=>p.h.forEach(c=>{if(c.c==4&&c.t[0]=='+')hd[c.t]=(hd[c.t]||0)+1}));
+ ['+4',...[8,16,24].filter(x=>g.xw>=x).map(x=>'+'+x)].forEach(t=>{const n=Math.max(0,per-(g.wu[t]||0)-(hd[t]||0));for(let k=0;k<n;k++)d.push({c:4,t})});
+ return sh(d)},
+dr=()=>{if(!g.dk.length)g.dk=g.md=='uno'?unRf():dk();return g.dk.pop()},
+/* pembagian pot dengan side pot: sc = Map pemain -> skor (hanya pemain yang masih berhak), skor tertinggi menang, seri dibagi rata */
+PS=m=>({1:[1],2:[1,0],3:[.75,.25,0],4:[.65,.2,.15,0],5:[.65,.16,.11,.08,0],6:[.65,.15,.09,.06,.05,0]})[Math.min(6,Math.max(1,m))],
+rkDist=sc=>{const w=new Map(P.map(p=>[p,0])),pot=P.reduce((a,p)=>a+p.b,0),Sh=PS(sc.size),gs=[...new Set(sc.values())].sort((a,b)=>b-a);let pos=0,gv=0,top=null;
+ gs.forEach(v=>{const m=[...sc].filter(x=>x[1]==v).map(x=>x[0]),sh=m.reduce((a,_,i)=>a+(Sh[pos+i]||0),0),tot=Math.floor(pot*sh+1e-9),e=Math.floor(tot/m.length);pos+=m.length;
+  m.forEach(p=>w.set(p,e));w.set(m[0],w.get(m[0])+tot-e*m.length);gv+=tot;if(!top)top=m[0]});
+ if(top)w.set(top,w.get(top)+pot-gv);return w},
+dist=sc=>{const w=new Map(P.map(p=>[p,0])),pl=P.filter(p=>p.b>0),lv=[...new Set(pl.map(p=>p.b))].sort((a,b)=>a-b);let pv=0;
+ for(const L of lv){const pt=pl.filter(p=>p.b>=L),sl=L-pv,el=pt.filter(p=>sc.has(p));pv=L;
+  if(!el.length){pt.forEach(p=>w.set(p,w.get(p)+sl));continue}
+  const bs=Math.max(...el.map(p=>sc.get(p))),wn=el.filter(p=>sc.get(p)==bs),am=sl*pt.length,e=Math.floor(am/wn.length);
+  wn.forEach(p=>w.set(p,w.get(p)+e));w.set(wn[0],w.get(wn[0])+am-e*wn.length)}
+ return w},
+finish=(sc,lab)=>{const w=(g.md=='f41'||g.md=='fd')&&sc.size?rkDist(sc):dist(sc),pot=P.reduce((a,p)=>a+p.b,0),bs=sc.size?Math.max(...sc.values()):-1,rows=P.map(p=>({p,win:w.get(p),r:lab(p),won:sc.has(p)&&sc.get(p)==bs})).sort((a,b)=>g.nc?(sc.has(b.p)?sc.get(b.p):-1)-(sc.has(a.p)?sc.get(a.p):-1):b.win-a.win);
+ rows.forEach(x=>x.p.c+=x.win);g.res={rows,pot,dead:P.filter(p=>!p.c).map(p=>p.n)};g.cur=null;g.w=null;render()},
+arn=(s,t)=>{const N=P.length;return`<div class="m hr"><span>Sesi ${ses}, mode ${t}</span>${ish(s)?'<button class="o" data-a="rst">Reset sesi</button>':''}</div><div class="ar${N==2?' sq':''}">${N==2?'<div class="pl tbq"></div>':'<img class="pl tb" src="assets/meja/meja-casino.svg">'}${P.map((q,k)=>seat(q,k,s,N)).join('')}${cen()}</div><div class="m" style="text-align:center;min-height:18px">${g.msg||''}</div>`},
+resH=(s,xt='')=>{const p=P[s],res=g.res,me=p&&res.rows.find(r=>r.p==p);
+ return`<div class="p"><h2>${res.dead.length?'Permainan selesai':'Sesi '+ses+' selesai'}</h2><table>${res.rows.map(r=>`<tr><td>${r.r}</td><td>${r.p.n}</td>${g.nc?'':`<td>+${f(r.win)}</td><td>${f(r.p.c)} chip</td>`}</tr>`).join('')}</table>${xt}<p class="m">${g.nc?'':'Total pot '+f(res.pot)+'.'}${res.dead.length?' '+res.dead.join(', ')+' kehabisan chip.':''}</p>`+(ish(s)?`<div class="bg ${res.dead.length?'c1':'c2'}">${res.dead.length?'<button data-a="nr">Lihat peringkat akhir</button>':'<button class="o" data-a="nx">Ganti mode</button><button data-a="ct">Lanjut</button>'}</div>`:'<p class="m">Menunggu host.</p>')+`</div>${me?`<b hidden id="sr" data-v="${(g.nc?me.won:me.win>p.b)?'menang':'kalah'}"></b>`:''}`},
+rvH=()=>{const rs=g.res.rows.filter(r=>!r.p.f&&r.p.h.length);return rs.length>1?`<div class="bt">Kartu pemain</div>`+rs.map(r=>`<div class="m" style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="min-width:84px">${r.p.n}</span><span>${r.p.h.map(c=>cf(c,'','style="margin:1px"')).join('')}</span></div>`).join(''):''},
+ftr=()=>`<b hidden id="sn" data-n="${g.sn}" data-e="${g.se||''}"></b>`,
+
+/* ---- Urutan kartu di tangan: power, bentuk, pair ---- */
+uPw=c=>c.c==4?({'+24':100,'+16':90,'+8':80,'+4':70}[c.t]||60):({'+2':50,S:40,R:35}[c.t]||+c.t),
+cpw=c=>c.t!==undefined?uPw(c):g&&g.md=='hs'?(c.v==0?13:c.v):c.v,
+csh=c=>c.t!==undefined?c.c:c.s,
+cgr=c=>c.t!==undefined?(c.c==4?'w'+c.t:c.t):c.v,
+hord=p=>{const h=p.h,ix=h.map((c,k)=>k),m=p.so||'pw';const rv=a=>p.sx=='a'?a.reverse():a;if(!m)return rv(ix);
+ const cn={};h.forEach(c=>{const k=cgr(c);cn[k]=(cn[k]||0)+1});
+ const pc=c=>c.c!=4&&cn[cgr(c)]>1?cn[cgr(c)]:0,K={pw:(a,b)=>cpw(h[b])-cpw(h[a]),bt:(a,b)=>csh(h[a])-csh(h[b]),pr:(a,b)=>pc(h[b])-pc(h[a])},o=[m,...['pw','bt','pr'].filter(x=>x!=m)];
+ return rv(ix.sort((a,b)=>{for(const k of o){const d=K[k](a,b);if(d)return d}return a-b}))},
+soM=p=>{if(p.h.length<2)return'';const m=p.so||'pw';return`<div class="so"><span class="m">Urutkan:</span>${[['pw','Power'],['bt','Bentuk'],['pr','Pair']].map(([k,n])=>`<button class="${m==k?'sel':'o'}" data-a="so" data-i="${k}">${n}</button>`).join('')}${[['d','↓'],['a','↑']].map(([k,n])=>`<button class="dy ${(p.sx||'d')==k?'sel':'o'}" data-a="sa" data-i="${k}" title="${k=='d'?'Besar ke kecil':'Kecil ke besar'}">${n}</button>`).join('')}</div>`},
+
+/* ---- Blackjack ---- */
+bv=c=>c.v<9?c.v+2:c.v<12?10:11,
+bt=h=>{let t=0,a=0;h.forEach(c=>{t+=bv(c);if(c.v==12)a++});while(t>21&&a>0){t-=10;a--}return t},
+bjV=s=>{const p=P[s],w=g.w&&g.w.pid==s?g.w:0,res=g.res;
+ let h=arn(s,'Blackjack')+`<div class="m" style="text-align:center">Totalmu: <b>${p.h.length?bt(p.h):'-'}</b></div>${soM(p)}<div class="mh">${hord(p).map(k=>cf(p.h[k])).join('')}</div>`;
+ if(w&&w.t=='b')h+=betUI(p,w);
+ if(w&&w.t=='j')h+=`<div class="p"><b>Giliranmu.</b> Pilih hit untuk ambil kartu lagi, atau stay untuk berhenti.<div class="bg c2" style="margin-top:6px"><button data-a="jh">Hit</button><button class="o" data-a="js">Stay</button></div></div>`;
+ if(w)h+='<b hidden data-w="1"></b>';
+ if(res)h+=resH(s,rvH());
+ return h+ftr()},
+
+/* ---- Poker (Texas Hold'em) ---- */
+ev5=h=>{const r=h.map(c=>c.v).sort((a,b)=>b-a),fl=h.every(c=>c.s==h[0].s),cn={};r.forEach(x=>cn[x]=(cn[x]||0)+1);
+ const gr=Object.entries(cn).map(([v,n])=>[+v,n]).sort((a,b)=>b[1]-a[1]||b[0]-a[0]);let st=-1;
+ if(gr.length==5){if(r[0]-r[4]==4)st=r[0];else if(r[0]==12&&r[1]==3)st=3}
+ const ky=gr.map(x=>x[0]);let ct;
+ if(st>=0&&fl){ct=8;ky.length=0;ky.push(st)}else if(gr[0][1]==4)ct=7;else if(gr[0][1]==3&&gr[1]&&gr[1][1]==2)ct=6;else if(fl)ct=5;
+ else if(st>=0){ct=4;ky.length=0;ky.push(st)}else if(gr[0][1]==3)ct=3;else if(gr[0][1]==2&&gr[1][1]==2)ct=2;else if(gr[0][1]==2)ct=1;else ct=0;
+ return ct*371293+[...ky,0,0,0,0,0].slice(0,5).reduce((a,k)=>a*13+k,0)},
+ev7=c=>{let b=-1;const n=c.length;for(let i=0;i<n-4;i++)for(let j=i+1;j<n-3;j++)for(let k=j+1;k<n-2;k++)for(let l=k+1;l<n-1;l++)for(let m=l+1;m<n;m++){const v=ev5([c[i],c[j],c[k],c[l],c[m]]);if(v>b)b=v}return b},
+pkn=v=>{const c=Math.floor(v/371293);return c==8&&Math.floor((v%371293)/28561)==12?'Royal flush':['Kartu tinggi','Satu pasang','Dua pasang','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'][c]},
+/* kombinasi 5 kartu terbaik: urutan tampil (kartu utama dulu, lalu kicker), nama kombinasi, dan kicker */
+pkOrd=h=>{const ct=Math.floor(ev5(h)/371293),cn={};h.forEach(c=>cn[c.v]=(cn[c.v]||0)+1);
+ if(ct==4||ct==5||ct==8){const s=h.slice().sort((a,b)=>b.v-a.v);if(ct!=5&&s[0].v==12&&s[1].v==3)s.push(s.shift());return{c:s,m:5}}
+ return{c:h.slice().sort((a,b)=>cn[b.v]-cn[a.v]||b.v-a.v),m:{7:4,6:5,3:3,2:4,1:2,0:1}[ct]}},
+pkBest=c=>{let b=-1,bc;const n=c.length;for(let i=0;i<n-4;i++)for(let j=i+1;j<n-3;j++)for(let k=j+1;k<n-2;k++)for(let l=k+1;l<n-1;l++)for(let m=l+1;m<n;m++){const h=[c[i],c[j],c[k],c[l],c[m]],v=ev5(h);if(v>b){b=v;bc=h}}const o=pkOrd(bc);return{v:b,c:o.c,m:o.m,ct:Math.floor(b/371293)}},
+pkDs=(b,k)=>{const c=b.c,v=c.map(x=>R[x.v]),kk=k&&b.m<5?', kicker '+v.slice(b.m).join(' '):'';
+ return['Kartu tinggi '+v[0],'Satu pasang '+v[0],'Dua pasang '+v[0]+' dan '+v[2],'Three of a kind '+v[0],'Straight tinggi '+v[0],'Flush '+v.join(' '),'Full house '+v[0]+' penuh '+v[3],'Four of a kind '+v[0],c[0].v==12?'Royal flush':'Straight flush tinggi '+v[0]][b.ct]+(b.ct==5?'':kk)},
+pkTie=p=>{const b=g.bd.get(p);return[...g.bd.values()].filter(x=>x.ct==b.ct).length>1},
+pkRv=()=>{const rs=g.res.rows.filter(r=>g.bd.has(r.p));return rs.length>1?`<div class="bt">Kartu pemain dan kombinasi 5 kartu terbaik</div>`+rs.map(r=>{const b=g.bd.get(r.p),t=pkTie(r.p);return`<div class="m" style="margin:6px 0"><div><b>${r.p.n}</b>: ${pkDs(b,t)}</div><div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px"><div><div style="font-size:11px">Kartu pemain</div>${r.p.h.map(c=>cf(c,'','style="margin:1px"')).join('')}</div><div><div style="font-size:11px">5 kartu terbaik</div>${b.c.map((c,i)=>cf(c,'',`style="${i==b.m&&t&&b.m<5?'margin:1px 1px 1px 10px':'margin:1px'}"`)).join('')}</div></div></div>`}).join(''):''},
+BB=()=>g&&g.mr||1,
+pp=(p,n)=>{n=Math.max(0,Math.min(n,p.c));p.c-=n;p.b+=n;p.s+=n;if(!p.c)p.a=1},
+pkCx=()=>{g.cx=`<div class="tr">${[0,1,2,3,4].map(i=>g.cm[i]?`<span>${cf(g.cm[i])}</span>`:`<span><div class="c"><img src="assets/kartu/slot-kartu.svg"></div></span>`).join('')}</div>`},
+pkStr=p=>{const h=p.h.map(c=>c.v).sort((a,b)=>b-a);
+ if(!g.cm.length)return Math.min(1,(h[0]+h[1])/24*.6+(h[0]==h[1]?.3+h[0]/60:0)+(p.h[0].s==p.h[1].s?.05:0)+(h[0]-h[1]==1?.04:0));
+ const v=ev7(p.h.concat(g.cm)),c=Math.floor(v/371293);return c?[0,.5,.68,.8,.85,.88,.93,.97,1][c]:.15+h[0]/60},
+pkBot=(p,hi,m0,nd)=>{const s=pkStr(p),pot=P.reduce((a,x)=>a+x.b,0),r=Math.random(),mr=Math.max(m0,Math.round(pot*.4));
+ if(nd>=p.c)return{k:s>.45||r<.2?'call':'fold'};
+ if(!nd)return s>.7&&r<.6?{k:'raise',x:mr*(1+rnd(3))}:s<.3&&r<.1?{k:'raise',x:mr}:{k:'call'};
+ const od=nd/(pot+nd);
+ if(s<od*.9&&r<.85)return{k:'fold'};
+ return s>.8&&r<.45?{k:'raise',x:mr*(1+rnd(2))}:{k:'call'}},
+kw=pid=>{const w=g&&g.w;return w&&w.t=='k'&&w.pid==pid?w:0},
+prp=cl=>{const el=$('#pr'),h=$('#prh');if(!el||!h)return;const n=Math.floor(+el.value),d=+el.dataset.d,m=+el.dataset.m;
+ h.textContent=(n>=+el.max?'Jumlah ini sama dengan all in. ':n>=m?(d?'Call '+f(d)+' + ':'')+'raise '+f(n)+' = keluar '+f(d+n)+' chip. ':'Raise minimal '+f(m)+' di atas call, atau pilih All in. ')+(n>=m||n>=+el.max?'Tekan Konfirmasi Raise untuk mengirim.':'')+(cl?' Sudah maksimal, untuk semua chip pakai All in.':'')},
+pkUI=(p,w)=>{const nd=w.nd,mx=p.c-nd,pot=P.reduce((a,x)=>a+x.b,0),can=mx>w.mr,
+ qk=can?[['½ Pot',pot/2],['Pot',pot],['2× Pot',pot*2]].map(([l,v])=>{v=Math.min(mx-1,Math.max(w.mr,Math.round(v)));return`<button class="o" data-fill="${v}" data-to="pr">${l}<small>${f(v)}</small></button>`}).join('')+`<button class="o" data-fill="" data-to="pr">Hapus</button>`:'';
+ return`<div class="p"><b>Giliranmu bertaruh.</b> Tertinggi ${f(w.hi)}, kamu sudah ${f(p.s)} di tahap ini. Pot ${f(pot)}.<div class="bt">Aksi</div><div class="bg"><button class="o" data-a="pf" data-loss="${p.b}">Mundur</button><button data-a="pc">${nd?'Call<small>'+f(nd)+(nd>=p.c?' (all in)':'')+'</small>':'Check'}</button><button data-a="pa">All in<small>${f(p.c)}</small></button></div>`+
+ (can?`<div class="bt">Raise: pilih chip (masuk ke kolom jumlah, belum dikirim)</div><div class="bg">${CHS.map(x=>`<button class="o ch" data-add="${x}" data-to="pr">${cic(x)}+${f(x)}</button>`).join('')}</div><div class="bt">Raise: jumlah dan konfirmasi</div><div class="bg g4">${qk}</div><div class="rr"><input id="pr" type="number" inputmode="numeric" min="${w.mr}" max="${mx}" step="1" data-cap="${mx-1}" data-d="${nd}" data-m="${w.mr}" placeholder="Jumlah raise"><button data-a="pr">Konfirmasi Raise</button></div><div class="m" id="prh">Raise minimal ${f(w.mr)} di atas call. Maksimal ${f(mx-1)}, lebih dari itu dihitung all in.</div>`:`<div class="m" style="margin-top:8px">${mx>0?'Chip tidak cukup untuk raise penuh. Pilih Call atau All in.':'Chip hanya cukup untuk call.'}</div>`)+`</div>`},
+pkV=s=>{const p=P[s],w=g.w&&g.w.pid==s?g.w:0,res=g.res,st={0:'Preflop',1:'Flop',2:'Flop',3:'Flop',4:'Turn',5:'River'}[g.cm.length];
+ let h=arn(s,"Texas Hold'em")+`<div class="m" style="text-align:center">Dealer: ${P[g.bn].n} · ${g.pre?'Tentukan taruhan awal sebelum kartu dibagi':st}</div>`+(g.cm.length&&p.h.length&&!p.f?`<div class="m" style="text-align:center">Tanganmu: <b>${pkn(ev7(p.h.concat(g.cm)))}</b></div>`:'')+soM(p)+`<div class="mh">${hord(p).map(k=>cf(p.h[k])).join('')}</div>`;
+ if(w&&w.t=='b')h+=betUI(p,w);
+ if(w&&w.t=='k')h+=pkUI(p,w);
+ if(w)h+='<b hidden data-w="1"></b>';
+ if(res)h+=resH(s,g.sd?pkRv():'');
+ return h+ftr()},
+
+/* ---- Uno (dengan kartu wild +8 dan +16) ---- */
+UC=['#d3322b','#f0b400','#2f9e44','#1f6fd1'],UN=['Merah','Kuning','Hijau','Biru'],UL={S:'⊘',R:'⇄'},
+usd=(ns=1,xw=0)=>{const a=[];for(let r=0;r<ns;r++){for(let c=0;c<4;c++){a.push({c,t:'0'});for(let n=1;n<10;n++)a.push({c,t:''+n},{c,t:''+n});for(const t of['S','R','+2'])a.push({c,t},{c,t})}
+ for(let k=0;k<4;k++){a.push({c:4,t:'W'},{c:4,t:'+4'});for(const x of[8,16,24])if(xw>=x)a.push({c:4,t:'+'+x})}}return sh(a)},
+uf=(c,x='',a='')=>c.c==4?`<div class="c f u w ${x}" style="background:linear-gradient(135deg,${UC[0]} 25%,${UC[1]} 25% 50%,${UC[2]} 50% 75%,${UC[3]} 75%)" ${a}>${UL[c.t]||c.t}</div>`:`<div class="c f u ${x}" style="background:${UC[c.c]}${c.c==1?';color:#1f2a22':''}" ${a}>${UL[c.t]||c.t}</div>`,
+uOk=(c,p)=>g.pen?c.t[0]=='+':c.c==4?(!g.of||c.t=='W'||!p.h.some(x=>x.c==g.col)):c.c==g.col||c.t==g.top.t,
+uMV=(p,sel)=>{const cs=sel.map(k=>p.h[k]);return cs.length>1&&cs.every(c=>c.c<4&&c.t==cs[0].t)&&cs.some(c=>uOk(c,p))},
+uSel=(p,w,k)=>{const c=p.h[k];if(w.sel.includes(k))return true;
+ if(w.dw>=0)return k==w.dw&&!w.sel.length&&uOk(c,p);
+ if(w.sel.length){const f=p.h[w.sel[0]];return c.c<4&&f.c<4&&c.t==f.t}
+ return uOk(c,p)||(c.c<4&&p.h.some((x,j)=>j!=k&&x.c<4&&x.t==c.t&&uOk(x,p)))},
+uVal=(p,w)=>w.sel.length==1?uOk(p.h[w.sel[0]],p)&&(w.dw<0||w.sel[0]==w.dw):w.sel.length>1&&uMV(p,w.sel),
+uConf=(p,w)=>`<div class="bg c1" style="margin-top:6px"><button data-a="uk"${uVal(p,w)?'':' disabled'}>Keluarkan ${w.sel.length||''} kartu</button></div>`,
+uCan=p=>{const m={};p.h.forEach(c=>{if(c.c<4)(m[c.t]=m[c.t]||[]).push(c)});return Object.values(m).some(a=>a.length>1&&a.some(c=>uOk(c,p)))},
+uColIn=(p,cl)=>{const n=[0,0,0,0];p.h.forEach(c=>{if(c.c<4)n[c.c]++});return cl.reduce((b,k)=>n[k]>n[b]?k:b,cl[0])},
+uBotM=(p,pl,dw)=>{const c=uBot(p,pl);if(g.of||dw>=0||c.c==4)return c;const o=p.h.filter(x=>x!=c&&x.c<4&&x.t==c.t);return o.length&&Math.random()<.6?[c,...o]:c},
+unRu=()=>`<div class="p"><b>Aturan Uno</b><div class="bg c2" style="margin-top:6px">${[['of','Rules official'],['hs','House rules']].map(([k,n])=>`<button class="${cfg.ur==k?'sel':'o'}" data-a="ur" data-i="${k}">${n}</button>`).join('')}</div>${cfg.ur=='of'?'':`<div class="bt">Stack kartu +</div><div class="bg c2">${[[0,'Mati'],[1,'Hidup']].map(([k,n])=>`<button class="${(cfg.sk?1:0)==k?'sel':'o'}" data-a="sk" data-i="${k}">${n}</button>`).join('')}</div><div class="bt">Kartu wild tambahan</div><div class="bg g4">${[[0,'Tanpa'],[8,'+8'],[16,'+16'],[24,'+24']].map(([k,n])=>`<button class="${cfg.xw==k?'sel':'o'}" data-a="xw" data-i="${k}">${n}</button>`).join('')}</div>`}</div>`,
+uNm=c=>c.c==4?(c.t=='W'?'Wild':'Wild '+c.t):UN[c.c]+' '+({S:'Skip',R:'Reverse'}[c.t]||c.t),
+uBot=(p,pl)=>{const np=pl.filter(c=>c.c<4),a=np.length?np:pl;return a[rnd(a.length)]},
+uCol=p=>{const n=[0,0,0,0];p.h.forEach(c=>{if(c.c<4)n[c.c]++});const m=Math.max(...n);return m?n.indexOf(m):rnd(4)},
+unCx=()=>{g.cx=`<div class="tr"><span>${uf(g.top)}</span></div><div class="m"><i class="cc" style="background:${UC[g.col]}"></i> ${UN[g.col]} · ${g.dir>0?'↻':'↺'}</div>${g.pen?`<div class="m"><b>Tumpukan +${g.pen}</b></div>`:''}`},
+unV=s=>{const p=P[s],w=g.w&&g.w.pid==s?g.w:0,res=g.res,
+ ord=hord(p),
+ hand=ord.map(k=>{const c=p.h[k];if(w&&w.t=='u'&&!g.of){const ok=uSel(p,w,k);return uf(c,ok?(w.sel.includes(k)?'k sg':'k'):'d',ok?`data-a="ut" data-i="${k}"`:'')}const ok=w&&w.t=='u'&&(w.dw<0||k==w.dw)&&uOk(c,p);return uf(c,ok?'k':'d',ok?`data-a="up" data-i="${k}"`:'')}).join('');
+ let h=arn(s,'Uno '+(g.of?'official':'house rules'))+soM(p)+`<div class="mh">${hand}</div>`;
+ if(w&&w.t=='u'&&w.pn)h+=`<div class="p"><b>Tumpukan +: ${w.pn} kartu.</b> Ketuk kartu + untuk memilih (ketuk kartu + yang sama untuk memilih lebih dari 1), lalu konfirmasi. Atau ambil ${w.pn} kartu dan kehilangan giliran. Dipilih: ${w.sel.length}.${uConf(p,w)}<div class="bg c1" style="margin-top:6px"><button class="o" data-a="ud">Ambil ${w.pn} kartu</button></div></div>`;
+ if(w&&w.t=='u'&&!w.pn)h+=`<div class="p"><b>Giliranmu.</b> Mainkan kartu ${UN[g.col]} atau ${UL[g.top.t]||g.top.t}, atau kartu wild${g.of?' (Wild +4 hanya jika kamu tidak punya kartu warna yang berlaku)':''}.${w.dw>=0?' Kamu baru mengambil kartu: mainkan kartu itu atau lewati.':''}${w.dw>=0?'<div class="bg c1" style="margin-top:6px"><button class="o" data-a="ux">Lewati giliran</button></div>':''}${w.dr?'<div class="m" style="margin-top:6px">Kamu tidak punya kartu berwarna yang cocok. Mainkan kartu wild, atau ambil 1 kartu dari tumpukan.</div><div class="bg c1" style="margin-top:6px"><button class="o" data-a="ud">Ambil 1 kartu</button></div>':''}${g.of?'':`<div class="m" style="margin-top:6px">Ketuk kartu untuk memilih. Ketuk kartu lain dengan nomor atau bentuk yang sama untuk memilih lebih dari 1 kartu, lalu konfirmasi. Dipilih: ${w.sel.length}.</div>`+uConf(p,w)}</div>`;
+
+ if(w&&w.t=='mc')h+=`<div class="p"><b>Pilih warna berikutnya</b> dari warna kartu yang kamu keluarkan.<div class="bg fl" style="margin-top:6px">${w.cl.map(k=>`<button data-a="uc" data-i="${k}" style="background:${UC[k]};color:${k==1?'#1f2a22':'#fff'}">${UN[k]}</button>`).join('')}</div></div>`;
+ if(w&&w.t=='cc')h+=`<div class="p"><b>Pilih warna.</b><div class="bg g4" style="margin-top:6px">${UN.map((n,k)=>`<button data-a="uc" data-i="${k}" style="background:${UC[k]};color:${k==1?'#1f2a22':'#fff'}">${n}</button>`).join('')}</div></div>`;
+ if(w&&w.t=='b')h+=betUI(p,w);
+ if(w)h+='<b hidden data-w="1"></b>';
+ if(res)h+=resH(s);
+ return h+ftr()};
+
+/* Pembagian kartu bergiliran: satu putaran (1 kartu untuk tiap pemain) selalu memakan waktu d ms, jadi tiap pemain menerima 1 kartu per d ms berapa pun jumlah pemainnya */
+async function dealAll(pl,n,d,lab,draw=dr){const st=Math.max(50,Math.round(d/pl.length));
+ for(let r=0;r<n;r++)for(const p of pl){p.h.push(draw());say(lab(p),'kartu');await sleep(st)}}
+
+/* Blackjack: alur sesi */
+async function bjTurns(){
+ for(const p of P.filter(x=>!x.f)){
+  g.cur=p;render();
+  while(bt(p.h)<21){
+   const a=p.bot?(await sleep(1000),bt(p.h)<17?'h':'s'):await ask(p,{t:'j'});
+   if(a!='h')break;
+   p.h.push(dr());say(p.n+' hit','kartu');await sleep(600)}
+  say(p.n+' selesai giliran');await sleep(500)}
+ g.cur=null}
+async function runBJ(){
+ ses++;scr='play';g={nc:!!cfg.nc,md:'bj',tr:[],pile:[],w:null,msg:'',res:null,sn:0,se:'',cur:null,dk:dk(),cx:''};
+ P.forEach(p=>Object.assign(p,{b:0,f:0,a:0,h:[]}));render();
+ await bet(1);const L=()=>P.filter(p=>!p.f);
+ if(L().length>1){say('Bandar mengocok kartu','kocok');await sleep(1200);await dealAll(L(),2,2000,p=>'Bandar membagikan kartu ke '+p.n)}
+ if(L().length>1){say('Mulai bermain. Dekati 21 tanpa lewat!');await sleep(900);await bjTurns()}
+ const sc=new Map();L().forEach(p=>{const t=bt(p.h);if(t<=21)sc.set(p,t)});
+ const mx=Math.max(...sc.values()),nw=[...sc.values()].filter(v=>v==mx).length;
+ finish(sc,p=>p.f?'Mundur':!p.h.length?'Menang':!sc.has(p)?'Bust '+bt(p.h):sc.get(p)==mx?(nw>1?'Seri ':'Menang ')+mx:'Kalah '+sc.get(p))}
+
+/* Poker: alur satu tangan (taruhan memakai bet() tanpa giliran) */
+async function runPK(){
+ ses++;scr='play';const N=P.length,bn=cfg.bn%N;cfg.bn++;
+ g={nc:!!cfg.nc,md:'pk',tr:[],pile:[],w:null,msg:'',res:null,sn:0,se:'',cur:null,dk:dk(),cm:[],cx:'',bn,sd:0,mr:1,pre:1};
+ P.forEach(p=>Object.assign(p,{b:0,s:0,f:0,a:0,h:[]}));pkCx();render();
+ const L=()=>P.filter(p=>!p.f);
+ await bet(1);g.pre=0;
+ if(L().length>1){g.mr=1;
+  say('Bandar mengocok kartu','kocok');await sleep(1500);
+  await dealAll(L(),2,DLY,p=>'Bandar membagikan kartu ke '+p.n);
+  await bet(2,'Taruhan preflop: lihat kartumu, semua pemain boleh bertaruh tanpa menunggu giliran')}
+ for(const [tg,k] of [['Flop',3],['Turn',1],['River',1]]){
+  if(L().length<2)break;
+  P.forEach(p=>p.s=0);for(let j=0;j<k;j++){g.cm.push(dr());pkCx();say(tg+': kartu bersama ke-'+g.cm.length+' dari 5 dibuka','kartu');await sleep(DLY)}
+  await bet(2,'Taruhan '+tg.toLowerCase()+': semua pemain boleh bertaruh tanpa menunggu giliran')}
+ const lv=L();g.sd=lv.length>1?1:0;
+ g.bd=new Map();if(g.sd)lv.forEach(p=>g.bd.set(p,pkBest(p.h.concat(g.cm))));
+ const sc=new Map();lv.forEach(p=>sc.set(p,g.sd?g.bd.get(p).v:1));
+ finish(sc,p=>p.f?'Mundur':!g.sd?'Menang':(g.nc&&sc.get(p)==Math.max(...sc.values())?'Menang · ':'')+pkDs(g.bd.get(p),pkTie(p)))}
+
+/* Uno: alur sesi */
+async function unTurn(p){
+ g.cur=p;let dw=-1;render();
+ for(;;){
+  const pl=p.h.filter((c,k)=>(dw<0||k==dw)&&uOk(c,p));
+  if(!pl.length){
+   if(dw>=0){say(p.n+' tidak bisa memainkan kartunya, giliran lewat');await sleep(800);return null}
+   p.h.push(dr());dw=p.h.length-1;say(p.n+' tidak punya kartu cocok dan mengambil 1 kartu','kartu');await sleep(900);continue}
+  const nw=!g.of&&dw<0&&pl.every(c=>c.c==4),a=p.bot?(await sleep(1000),nw&&Math.random()<.4?'d':uBotM(p,pl,dw)):await ask(p,{t:'u',dw,dr:nw,ms:0,sel:[]});
+  if(a==='d'){p.h.push(dr());dw=p.h.length-1;say(p.n+' memilih mengambil 1 kartu','kartu');await sleep(900);continue}
+  return a?(Array.isArray(a)?a:[a]):null}}
+async function unPen(p){
+ g.cur=p;render();
+ const pl=p.h.filter(c=>c.t[0]=='+');let a='d';
+ if(pl.length)a=p.bot?(await sleep(1000),Math.random()<.85?uBotM(p,pl,-1):'d'):await ask(p,{t:'u',dw:-1,pn:g.pen,ms:0,sel:[]});
+ if(a==='d'){const k=g.pen;g.pen=0;for(let j=0;j<k;j++)p.h.push(dr());unCx();say(p.n+' mengambil '+k+' kartu dari tumpukan +','kocok');await sleep(1000);return null}
+ return a?(Array.isArray(a)?a:[a]):null}
+async function unPlay(){
+ const A2=P.filter(p=>!p.f),n=A2.length,fin=[],ac=()=>A2.filter(x=>x.h.length),adv=(i,k)=>{for(let c=0;c<k;c++){let j=i,z=0;do{j=((j+g.dir)%n+n)%n}while(!A2[j].h.length&&++z<n);i=j}return i};let i=0,t=0;g.fin=fin;
+ while(ac().length>1&&t++<3000){
+  const p=A2[i];let sk=0;const cs=g.pen>0?await unPen(p):await unTurn(p);
+  if(cs){const c=cs[0],m=cs.length;cs.forEach(x=>p.h.splice(p.h.indexOf(x),1));if(c.c==4&&c.t[0]=='+')g.wu[c.t]=(g.wu[c.t]||0)+1;
+   let col=c.c,top=c;const cl=[...new Set(cs.map(x=>x.c))];
+   if(c.c==4)col=p.bot?uCol(p):await ask(p,{t:'cc'});
+   else if(cl.length>1){g.cx=`<div class="tr">${cs.map(x=>`<span>${uf(x)}</span>`).join('')}</div><div class="m">Memilih warna berikutnya</div>`;col=p.bot?uColIn(p,cl):await ask(p,{t:'mc',cl});top=cs.find(x=>x.c==col)}
+   if(g.of&&g.top)g.dp.push(g.top);g.top=top;g.col=col;unCx();
+   say(p.n+' memainkan '+(m>1?m+' kartu: '+cs.map(x=>uNm(x)).join(', ')+(cl.length>1?'. Warna berikutnya '+UN[col]:''):uNm(c)+(c.c==4?', warna '+UN[col]:'')),'kartu');await sleep(700);
+   if(!p.h.length){fin.push(p);say(p.n+' kehabisan kartu, juara '+fin.length);await sleep(900);if(ac().length<2)break}
+   if(c.t=='R'){if(m%2)g.dir=-g.dir;if(ac().length==2)sk=1;unCx()}
+   else if(c.t=='S')sk=(m-1)%(ac().length-(p.h.length?1:0))+1;
+   else if(c.t[0]=='+'){const k=+c.t.slice(1)*m;
+    if(g.st){g.pen+=k;unCx();say(p.n+' menumpuk +'+k+'. Total tumpukan '+g.pen+' kartu','kocok');await sleep(900)}
+    else{const q=A2[adv(i,1)];for(let j=0;j<k;j++)q.h.push(dr());say(q.n+' mengambil '+k+' kartu dan kehilangan giliran','kocok');await sleep(1000);sk=1}}}
+  i=adv(i,1+sk)}
+ return[...fin,...ac().sort((a,b)=>a.h.length-b.h.length)]}
+async function runUN(){
+ ses++;scr='play';g={nc:!!cfg.nc,md:'uno',tr:[],pile:[],w:null,msg:'',res:null,sn:0,se:'',cur:null,dk:usd(unNs(),cfg.ur=='of'?0:cfg.xw),ns:unNs(),wu:{},of:cfg.ur=='of',xw:cfg.ur=='of'?0:cfg.xw,st:cfg.ur!='of'&&!!cfg.sk,pen:0,cx:'',top:null,col:0,dir:1,dp:[]};
+ P.forEach(p=>Object.assign(p,{b:0,f:0,a:0,h:[]}));render();
+ await bet(1);const L=()=>P.filter(p=>!p.f);
+ if(L().length>1){say('Bandar mengocok '+g.ns+' set kartu','kocok');await sleep(1200);await dealAll(L(),cfg.k,cfg.k>5?1000:2000,p=>'Bandar membagikan kartu ke '+p.n);
+  let c;const rj=[];for(;;){c=dr();if(/^\d$/.test(c.t))break;rj.push(c)}g.dk.unshift(...rj);sh(g.dk);g.top=c;g.col=c.c;unCx();
+  say('Bandar membagikan '+cfg.k+' kartu ke tiap pemain ('+g.ns+' set kartu)','kocok');await sleep(1400);await bet(2)}
+ let rk=L();
+ if(L().length>1){say('Mulai bermain. Habiskan kartumu lebih dulu!');await sleep(900);rk=await unPlay()}
+ payout(rk);
+ g.res.rows.forEach(r=>{if(!r.p.f)r.r+=' · '+r.p.h.length+' kartu'});render()}
+
+/* ---- Mode 41: 4 kartu per pemain, cari satu bentuk dengan total 41 (As = 11) ---- */
+/* f4i menilai 4 kartu: T = tingkat (7 terbaik sampai 1), k = kunci pembanding di dalam tingkat, d = deskripsi */
+const f4i=h=>{const sn=[0,0,0,0];h.forEach(c=>sn[c.s]++);const mx=Math.max(...sn),rv=h.map(c=>c.v).sort((a,b)=>b-a),tot=a=>a.reduce((x,c)=>x+bv(c),0);
+ if(mx==4){const t=tot(h);
+  if(t==41){const m=[8,9,10,11].find(r=>!rv.includes(r));return m==8?{T:7,k:[0],d:'Bentuk sama 41 (J Q K A)'}:{T:6,k:[12-m],d:'Bentuk sama 41 tanpa '+R[m]}}
+  }
+  const bs=[0,1,2,3].map(s=>2*tot(h.filter(c=>c.s==s))-tot(h)),sk=Math.max(...bs),bsu=bs.indexOf(sk),n=sn[bsu];
+  return{T:1,k:[sk+30,...rv],d:'Skor '+sk+' ('+(n==4?'4 bentuk sama':n==3?'3 bentuk sama + 1 beda':n==2?(sn.filter(x=>x==2).length==2?'2 + 2 bentuk':'2 bentuk sama + 2 beda'):'semua beda bentuk')+')'}};
+const f4=h=>{const r=f4i(h);return r.T*1e10+r.k.reduce((a,x)=>a*100+x,0)},
+d41=h=>f4i(h).d,
+f4S=h=>{const r=f4i(h);return r.T>1?.6+(r.T-6)*.12:.1+Math.max(0,r.k[0]-30)/40*.5},
+f4C=()=>{g.cx=`<div class="m">Tumpukan: ${g.dk.length} kartu</div>`+(g.pc?`<div class="tr"><span>${cf(g.pc.c)}</span></div><div class="m">${g.duo?'dibuang '+g.pc.f.n:'dari '+g.pc.f.n+' untuk '+g.pc.t.n}</div>`:'')},
+f4B=c=>`<div style="display:flex;justify-content:center;margin:8px 0">${cf(c,'','style="margin:0;width:50px;height:70px;font-size:20px"')}</div>`,
+f4Ru=()=>`<div class="p"><b>Urutan nilai 41</b><div class="m" style="margin-top:4px">Tiap pemain 4 kartu, As = 11, J Q K = 10. Dari yang terbaik:<br>1. Satu bentuk total 41: J Q K As.<br>2. Satu bentuk total 41 lainnya: makin kecil kartu yang hilang makin baik (hilang J, lalu Q, lalu K).<br>3. Semua tangan lainnya dinilai dengan <b>skor</b>: kartu dari satu bentuk dihitung positif, kartu bentuk lain negatif, dipilih bentuk yang hasilnya terbaik. Skor tertinggi menang, bisa negatif. Contoh: A Q 10 satu bentuk + 4 beda bentuk = 31 - 4 = 27. K 3 9 8 beda bentuk = 10 - 3 - 9 - 8 = -10. 4 kartu satu bentuk (bukan 41) skornya sama dengan totalnya. Seri: kartu terbesar, lalu terbesar kedua, dst.<br><br><b>Mengakhiri permainan:</b> boleh kapan saja (juga di luar giliran) jika 4 kartumu satu bentuk, ada As, dan totalnya minimal 20. Semua kartu dibuka dan pemenang tetap ditentukan dari urutan di atas.<br><b>2 pemain:</b> kartu buangan tidak bisa diambil lawan, tiap giliran mengambil dari tumpukan.<br><b>Kartu tarikan</b> dari tumpukan hanya terlihat oleh pemain yang menariknya sampai kartu itu dibuang.</div></div>`,
+f4End=p=>!p.f&&p.h.length==4&&p.h.every(c=>c.s==p.h[0].s)&&p.h.some(c=>c.v==12)&&p.h.reduce((a,c)=>a+bv(c),0)>=20,
+f4Best=(p,c)=>{let b=-1,bk=[];p.h.forEach((x,k)=>{const s=f4(p.h.filter((y,j)=>j!=k).concat(c));if(s>b){b=s;bk=[k]}else if(s==b)bk.push(k)});return{s:b,k:bk[rnd(bk.length)]}},
+f4Src=(p,c)=>f4Best(p,c).s>f4(p.h)?'p':'d',
+f4Keep=(p,c)=>f4Best(p,c).s>f4(p.h)?'k':'r',
+f4Dis=(p,nw)=>{let b=-1,bk=[];p.h.forEach((x,k)=>{if(k==nw)return;const s=f4(p.h.filter((y,j)=>j!=k));if(s>b){b=s;bk=[k]}else if(s==b)bk.push(k)});return bk[rnd(bk.length)]},
+f4V=s=>{const p=P[s],w0=g.w&&g.w.pid==s?g.w:0,w=w0&&w0.t=='f'?w0:0,res=g.res,xs=w&&w.ph=='x',
+ hand=hord(p).map(k=>{const c=p.h[k];return xs?(k==w.nw?cf(c,'','style="outline:3px solid #1e8f40;transform:translateY(-14px)"'):cf(c,'k',`data-a="fx" data-i="${k}"`)):cf(c)}).join('');
+ let h=arn(s,'41')+(p.h.length==4&&!p.f?`<div class="m" style="text-align:center">Tanganmu: <b>${d41(p.h)}</b></div>`:'')+soM(p)+`<div class="mh">${hand}</div>`;
+ if(w0&&w0.t=='b')h+=betUI(p,w0);
+ if(g.go&&!g.end&&!res&&f4End(p))h+=`<div class="bg c1" style="margin:8px 0"><button data-a="fe">Akhiri permainan</button></div>`;
+ if(w&&w.ph=='s')h+=`<div class="p"><b>Giliranmu.</b> Kartu dari ${w.fr}. Pemain berikutnya: ${w.nx}.${f4B(w.pc)}<div class="bg c2"><button data-a="fs" data-i="p">Ambil kartu ini<small>lalu buang 1 kartumu ke ${w.nx}</small></button><button class="o" data-a="fs" data-i="d">Ambil dari tumpukan<small>kartu ${w.fr} dibuang</small></button></div></div>`;
+ if(w&&w.ph=='k')h+=`<div class="p"><b>Kamu mengambil kartu dari tumpukan.</b>${f4B(w.nc)}<div class="bg c2"><button data-a="fk" data-i="k">Simpan<small>lalu buang 1 kartumu${g.duo?'':' ke '+w.nx}</small></button><button class="o" data-a="fk" data-i="r">Tolak<small>${g.duo?'langsung buang kartu ini':'langsung beri ke '+w.nx}</small></button></div></div>`;
+ if(xs)h+=`<div class="p"><b>Pilih 1 kartu dari tanganmu untuk ${g.duo?'dibuang':'diberikan ke '+w.nx}.</b> Kartu baru ditandai hijau dan tidak bisa dibuang. Jika tidak mau memakainya, pilih Tolak atau Ambil dari tumpukan.</div>`;
+ if(w0)h+='<b hidden data-w="1"></b>';
+ if(res)h+=resH(s,rvH());
+ return h+ftr()};
+async function f4Disc(p,nx,nw){
+ if(p.bot)await sleep(900);if(g.end)return null;
+ const k=p.bot?f4Dis(p,nw):await ask(p,{t:'f',ph:'x',nw,nx:nx.n});
+ return g.end?null:p.h.splice(k,1)[0]}
+function f4Stop(p){const w=g.w;g.end=p;g.w=null;g.msg=p.n+' mengakhiri permainan';if(w)w.res(null);render()}
+async function f4Turn(p,pass,nx){
+ if(g.end)return null;
+ g.cur=p;render();let give,rj=0;
+ const src=pass?(p.bot?(await sleep(1100),f4Src(p,pass.c)):await ask(p,{t:'f',ph:'s',pc:pass.c,fr:pass.f.n,nx:nx.n})):'d';
+ if(g.end)return null;
+ if(src=='p'){p.h.push(pass.c);g.pc=null;f4C();say(p.n+' mengambil kartu dari '+pass.f.n,'kartu');await sleep(800);give=await f4Disc(p,nx,p.h.length-1)}
+ else{
+  if(pass){g.pc=null;f4C();say(p.n+' tidak mengambil kartu dari '+pass.f.n+', kartu itu dibuang','kartu');await sleep(800)}
+  if(g.end)return null;
+  const c=g.dk.pop();f4C();say(p.n+' mengambil 1 kartu dari tumpukan','kartu');await sleep(900);
+  if(g.end)return null;
+  const kp=p.bot?(await sleep(900),f4Keep(p,c)):await ask(p,{t:'f',ph:'k',nc:c,nx:nx.n});
+  if(g.end)return null;
+  if(kp=='k'){p.h.push(c);give=await f4Disc(p,nx,p.h.length-1)}else{give=c;rj=1}}
+ if(g.end)return null;
+ g.pc={c:give,f:p,t:nx};f4C();say(g.duo?p.n+(rj?' menolak kartu itu dan membuangnya':' membuang 1 kartu'):p.n+(rj?' menolak kartu itu dan memberikannya ke ':' membuang 1 kartu dan memberikannya ke ')+nx.n,'kartu');await sleep(1000);
+ return g.duo?null:{c:give,f:p}}
+async function play41(){
+ const A2=P.filter(p=>!p.f),n=A2.length;let i=rnd(n),pass=null,nd=0,t=0;
+ g.duo=n==2;g.cur=null;say('Sistem mengundi pemain pertama: '+A2[i].n,'kocok');await sleep(1800);
+ const bc=()=>{const b=!g.end&&A2.find(p=>p.bot&&f4End(p)&&p.h.reduce((a,c)=>a+bv(c),0)>=30);if(b)f4Stop(b)};
+ g.go=1;render();bc();
+ while(!g.end&&g.dk.length&&t++<500){
+  const d0=g.dk.length;pass=await f4Turn(A2[i],pass,A2[(i+1)%n]);if(g.end)break;i=(i+1)%n;
+  nd=g.dk.length<d0?0:nd+1;
+  if(nd>=n*4){say('Empat putaran penuh tanpa ada yang mengambil dari tumpukan. Permainan dihentikan agar tidak berputar terus.','kocok');await sleep(1500);break}
+  bc()}
+ g.go=0;g.cur=null;g.w=null;g.pc=null;A2.forEach(p=>{if(p.h.length>4)p.h.length=4});f4C();
+ say((g.end?g.end.n+' mengakhiri permainan. ':g.dk.length?'':'Tumpukan habis. ')+'Semua pemain membuka 4 kartunya!','kocok');await sleep(1500)}
+async function run41(){
+ ses++;scr='play';g={nc:!!cfg.nc,md:'f41',tr:[],pile:[],w:null,msg:'',res:null,sn:0,se:'',cur:null,dk:dk(),cx:'',pc:null,end:null,go:0,duo:0};
+ P.forEach(p=>Object.assign(p,{b:0,f:0,a:0,h:[]}));f4C();render();
+ await bet(1);const L=()=>P.filter(p=>!p.f);
+ if(L().length>1){say('Bandar mengocok kartu','kocok');await sleep(1200);await dealAll(L(),4,1000,p=>'Bandar membagikan kartu ke '+p.n,()=>g.dk.pop());f4C();say('Semua kartu sudah dibagikan (4 kartu per pemain)');await sleep(900);await bet(2)}
+ if(L().length>1){say('Mulai bermain. Cari 4 kartu satu bentuk dengan total 41!');await sleep(900);await play41()}
+ const sc=new Map();L().forEach(p=>sc.set(p,p.h.length==4?f4(p.h):1));
+ const mx=Math.max(...sc.values()),nw=[...sc.values()].filter(v=>v==mx).length;
+ finish(sc,p=>p.f?'Mundur':p.h.length<4?'Menang':(sc.get(p)==mx?(nw>1?'Seri · ':'Menang · '):'')+d41(p.h)+(p==g.end?' · mengakhiri':''))}
+/* ---- Five Card Draw: 5 kartu, satu kali tukar kartu, urutan seperti poker ---- */
+const fdS=h=>{const c=Math.floor(ev5(h)/371293);return c?[0,.5,.68,.8,.85,.88,.93,.97,1][c]:.2+Math.max(...h.map(x=>x.v))/60},
+fdBot=p=>{const h=p.h,ct=Math.floor(ev5(h)/371293);if(ct>=4)return[];
+ const sn=[0,0,0,0];h.forEach(c=>sn[c.s]++);const fs=sn.indexOf(4);if(fs>=0)return[h.findIndex(c=>c.s!=fs)];
+ const cn={};h.forEach(c=>cn[c.v]=(cn[c.v]||0)+1);
+ if(ct>=1)return h.map((c,i)=>i).filter(i=>cn[h[i].v]<2);
+ return h.map((c,i)=>i).sort((a,b)=>h[b].v-h[a].v).slice(2)},
+fdDr=()=>{if(!g.dk.length){g.dk=sh(g.ds);g.ds=[]}return g.dk.pop()},
+fdRv=()=>{const rs=g.res.rows.filter(r=>g.bd.has(r.p));return rs.length>1?`<div class="bt">Kartu pemain</div>`+rs.map(r=>{const b=g.bd.get(r.p);return`<div class="m" style="margin:6px 0"><b>${r.p.n}</b>: ${pkDs(b,pkTie(r.p))}<div>${b.c.map(c=>cf(c,'','style="margin:1px"')).join('')}</div></div>`}).join(''):''},
+fdV=s=>{const p=P[s],w=g.w&&g.w.pid==s?g.w:0,res=g.res,dw=w&&((w.t=='b'&&w.xm)||w.t=='d'),
+ hand=hord(p).map(k=>{const c=p.h[k];return dw?cf(c,w.sel.includes(k)?'k sg':'k',`data-a="dt" data-i="${k}"`):cf(c)}).join('');
+ let h=arn(s,'Five Card Draw')+(p.h.length==5&&!p.f?`<div class="m" style="text-align:center">Tanganmu: <b>${pkn(ev5(p.h))}</b></div>`:'')+soM(p)+`<div class="mh">${hand}</div>`;
+ if(w&&w.t=='b'){
+  if(w.xm)h+=`<div class="p"><b>Ganti kartu.</b> Ketuk kartu yang mau dibuang. Dipilih: ${w.sel.length}.<div class="bg c2" style="margin-top:6px"><button data-a="dx"${w.sel.length?'':' disabled'}>Tukar ${w.sel.length} kartu</button><button class="o" data-a="gx">Batal</button></div></div>`;
+  else{if(w.xc)h+=`<div class="p"><b>Ganti kartu</b> (kesempatan 1 kali). Stay berarti tidak mengganti kartu dan kesempatan ini habis. Kesempatan juga habis jika ronde taruhan selesai, kecuali kamu all in: kamu tetap bisa menukar setelah ronde selesai.<div class="bg c2" style="margin-top:6px"><button data-a="gx">Ganti kartu</button><button class="o" data-a="gs">Stay</button></div></div>`;h+=betUI(p,w)}}
+ if(w&&w.t=='d')h+=`<div class="p"><b>Tukar kartu (hanya 1 kali).</b> Pilih kartu yang mau dibuang, lalu konfirmasi. Dipilih: ${w.sel.length}.<div class="bg c1" style="margin-top:6px"><button data-a="dx">${w.sel.length?'Tukar '+w.sel.length+' kartu':'Tidak tukar kartu'}</button></div></div>`;
+ if(w)h+='<b hidden data-w="1"></b>';
+ if(res)h+=resH(s,g.sd?fdRv():'');
+ return h+ftr()};
+async function fdSwap(p,ix){const nw=[];for(let j=0;j<ix.length;j++)nw.push(fdDr());const gone=[...ix].sort((a,b)=>b-a).map(i=>p.h.splice(i,1)[0]);g.ds.push(...gone);
+ if(!nw.length)return;say(p.n+' membuang '+nw.length+' kartu','kartu');
+ for(let j=0;j<nw.length;j++){await sleep(1500);p.h.push(nw[j]);say(p.n+' menerima kartu baru ('+(j+1)+' dari '+nw.length+')','kartu')}}
+async function fdDraw(){
+ for(const p of P.filter(x=>!x.f&&!x.xd&&(x.a||!x.xt))){
+  g.cur=p;render();
+  const ix=p.bot?(await sleep(1000),fdBot(p)):await ask(p,{t:'d',sel:[]}),k=ix.length;
+  if(k)await fdSwap(p,ix);p.xd=1;
+  say(p.n+(k?' menukar '+k+' kartu':' tidak menukar kartu'),'kartu');await sleep(900)}
+ g.cur=null}
+async function runFD(){
+ ses++;scr='play';g={nc:!!cfg.nc,md:'fd',tr:[],pile:[],w:null,msg:'',res:null,sn:0,se:'',cur:null,dk:dk(),ds:[],cx:'',sd:0};
+ P.forEach(p=>Object.assign(p,{b:0,f:0,a:0,h:[],xd:0,xt:0}));render();
+ await bet(1);const L=()=>P.filter(p=>!p.f);
+ if(L().length>1){say('Bandar mengocok kartu','kocok');await sleep(1200);await dealAll(L(),5,1000,p=>'Bandar membagikan kartu ke '+p.n,()=>g.dk.pop());say('Semua kartu sudah dibagikan (5 kartu per pemain)');await sleep(900)}
+ if(L().length>1){await bet(2,'Kartu sudah dibagi: check, raise, mundur, atau ganti kartu (hanya 1 kali)');
+  if(L().length>1&&L().some(p=>!p.xd&&(p.a||!p.xt))){say('Giliran tukar kartu untuk pemain yang belum sempat menukar');await sleep(900);await fdDraw()}}
+ const lv=L();g.sd=lv.length>1?1:0;g.bd=new Map();if(g.sd)lv.forEach(p=>g.bd.set(p,pkBest(p.h)));
+ const sc=new Map();lv.forEach(p=>sc.set(p,g.sd?g.bd.get(p).v:1));
+ finish(sc,p=>p.f?'Mundur':!g.sd?'Menang':(g.nc&&sc.get(p)==Math.max(...sc.values())?'Menang · ':'')+pkDs(g.bd.get(p),pkTie(p)))}
+/* ---- High State: bagi rata, kartu terkuat memimpin, kombinasi 1-4 kartu sepower, bom lewat kartu 2 ---- */
+const hsPw=c=>c.v==0?13:c.v,
+hsD=cs=>cs.map(c=>R[c.v]+S[c.s]).join(' '),
+hsCan=(p,n,pw)=>{const m={};p.h.forEach(c=>{const q=hsPw(c);m[q]=(m[q]||0)+1});return Object.entries(m).some(([q,k])=>+q>pw&&k>=n)},
+hsGrp=p=>{const m={};p.h.forEach(c=>{const q=hsPw(c);(m[q]=m[q]||[]).push(c)});return Object.entries(m).map(([q,a])=>[+q,a]).sort((a,b)=>a[0]-b[0])},
+hsBot1=p=>{const z=hsGrp(p),x=z.find(a=>a[0]<13)||z[0];return[x[1][0]]},
+hsBotLead=p=>{const z=hsGrp(p),x=z.find(a=>a[0]<13)||z[0];return x[1].slice()},
+hsBotFol=(p,t)=>{const z=hsGrp(p).filter(a=>a[0]>t.pw&&a[1].length>=t.n),x=z.find(a=>a[0]<13);return x?x[1].slice(0,t.n):p.h.length>8?null:z[0][1].slice(0,t.n)},
+hsRun=(h,len)=>{for(let s=0;s<4;s++){const m={};h.forEach(c=>{if(c.s==s&&!m[hsPw(c)])m[hsPw(c)]=c});for(let a=1;a+len-1<=12;a++){let ok=1;for(let k=a;k<a+len;k++)if(!m[k]){ok=0;break}if(ok){const r=[];for(let k=a;k<a+len;k++)r.push(m[k]);return r}}}return null},
+hsSel=(p,w,k)=>{const pw=hsPw(p.h[k]);if(w.sel.includes(k))return true;if(pw<=w.min)return false;
+ if(w.sel.length){if(hsPw(p.h[w.sel[0]])!=pw||(w.cnt&&w.sel.length>=w.cnt))return false}
+ else if(w.cnt&&p.h.filter(x=>hsPw(x)==pw).length<w.cnt)return false;
+ return true},
+hsVal=(p,w)=>{const n=w.sel.length;if(!n||(w.cnt&&n!=w.cnt))return false;const q=hsPw(p.h[w.sel[0]]);return w.sel.every(k=>hsPw(p.h[k])==q)&&q>w.min},
+hsC=()=>{const rw=(cs,t)=>`<div class="tr">${cs.map(c=>`<span>${cf(c)}</span>`).join('')}</div><div class="m">${t}</div>`;g.cx=`<div class="m">Ronde ${g.rn}${g.lead?' · pemimpin '+g.lead.n:''}</div>`+(g.top?rw(g.top.cs,g.top.p.n):'')+(g.bst?rw(g.bst.cs,'tertinggi: '+g.bst.p.n):'')},
+hsX=()=>g.bomb?`<div class="m" style="margin:6px 0"><b>${g.bomb.by.n}</b> mengebom <b>${g.bomb.on.n}</b>:<div>${g.bomb.run.map(c=>cf(c,'','style="margin:1px"')).join('')}</div></div>`:'',
+hsV=s=>{const p=P[s],w0=g.w&&g.w.pid==s&&g.w.t=='h'?g.w:0,hw=g.hw&&g.hw[s]||0,w=hw||w0,bm=g.hbm&&g.hbm[s],res=g.res,wh=w&&!g.hq,
+ hand=hord(p).map(k=>{const c=p.h[k];if(!wh)return cf(c);const ok=hsSel(p,w,k);return cf(c,ok?(w.sel.includes(k)?'k sg':'k'):'d',ok?`data-a="hl" data-i="${k}"`:'')}).join('');
+ let h=arn(s,'High State')+soM(p)+`<div class="mh">${hand}</div>`;
+ if(g.w&&g.w.pid==s&&g.w.t=='b')h+=betUI(p,g.w);
+ if(wh)h+=`<div class="p"><b>${w.txt}</b> Dipilih: ${w.sel.length}.<div class="bg ${w.pass?'c2':'c1'}" style="margin-top:6px">${w.pass?'<button class="o" data-a="hps">Pass</button>':''}<button data-a="hk"${hsVal(p,w)?'':' disabled'}>Keluarkan ${w.sel.length||''} kartu</button></div></div>`;
+ if(bm)h+=`<div class="p"><b>${bm.from} mengeluarkan kartu 2!</b> Kamu punya ${bm.run.length} kartu berurutan sejenis. Siapa cepat dia dapat:<div>${bm.run.map(c=>cf(c,'','style="margin:1px"')).join('')}</div><div class="bg c2" style="margin-top:6px"><button data-a="hb">Bom!</button><button class="o" data-a="hn">Lewati</button></div></div>`;
+ else if(g.hq&&w)h+='<div class="p"><b>Kartu 2 keluar!</b> Menunggu pemain yang mau mengebom.</div>';
+ if(w||bm||(g.w&&g.w.pid==s))h+='<b hidden data-w="1"></b>';
+ if(g.rv)h+=`<div class="p"><b>Kartu yang dikeluarkan</b>${g.rv.map(x=>`<div class="m" style="margin:4px 0"><b>${x.p.n}</b>: ${x.cs.map(c=>cf(c,'','style="margin:1px"')).join('')}</div>`).join('')}</div>`;
+ if(res)h+=resH(s,hsX());
+ return h+ftr()};
+function hsBombWin(q,k){
+ return new Promise(res=>{
+  if(!q.h.length){say(q.n+' menghabiskan kartunya dengan kartu 2, jadi tidak bisa dibom');return res(false)}
+  const el=P.filter(x=>x!==q&&!x.f&&x.h.length&&hsRun(x.h,k+3));
+  if(!el.length)return res(false);
+  const dn=new Set();let ov=0;g.hq=1;g.hbm={};
+  const end=b=>{if(ov)return;ov=1;g.hq=0;g.hbm={};g.hbk=null;res(b)},
+  fire=x=>{if(ov||!el.includes(x))return;g.bomb={by:x,on:q,run:hsRun(x.h,k+3)};say(x.n+' mengebom '+q.n+'!','allin');end(true)},
+  no=x=>{if(ov||!el.includes(x))return;dn.add(x);delete g.hbm[P.indexOf(x)];if(dn.size>=el.length)end(false);else render()};
+  g.hbk={fire,no};
+  el.forEach(x=>{if(x.bot)(async()=>{await sleep(1200+rnd(1800));fire(x)})();else g.hbm[P.indexOf(x)]={run:hsRun(x.h,k+3),k,from:q.n}});
+  say(q.n+' mengeluarkan kartu 2! Yang punya '+(k+3)+' kartu berurutan sejenis boleh mengebom, siapa cepat dia dapat','kocok')})}
+function hsFree(ps,top,r1){
+ return new Promise(res=>{
+  const pl=[],ac=new Set(),id=p=>P.indexOf(p),need=top?top.n:1,min=top?top.pw:-1;
+  g.hw={};g.hq=0;g.bst=null;
+  const chk=()=>{if(g.hq)return;if(g.bomb||ac.size>=ps.length){g.hw={};g.hf=null;res(pl)}},
+  act=(q,cs)=>{
+   if(ac.has(q)||g.bomb||g.hq||!ps.includes(q))return;
+   if(cs&&!(cs.length==need&&cs.every(c=>q.h.includes(c))))return;
+   ac.add(q);delete g.hw[id(q)];
+   if(!cs){say(q.n+' pass');chk();return}
+   cs.forEach(c=>q.h.splice(q.h.indexOf(c),1));pl.push({p:q,cs});
+   if(r1)g.tr.push({p:q,c:cs[0]});
+   else if(!g.bst||hsPw(cs[0])>hsPw(g.bst.cs[0]))g.bst={p:q,cs};
+   if(!q.h.length&&!g.fn.includes(q))g.fn.push(q);
+   hsC();say(q.n+' mengeluarkan '+hsD(cs),'kartu');
+   if(hsPw(cs[0])==13)hsBombWin(q,cs.length).then(chk);else chk()};
+  g.hf={act};g.cur=null;
+  ps.forEach(q=>{
+   if(!q.bot){if(top&&!hsCan(q,need,min))ac.add(q);else g.hw[id(q)]={t:'h',cnt:need,min,r1,pass:!r1,sel:[],txt:r1?'Ronde 1: semua pemain bebas mengeluarkan 1 kartu tanpa urutan. Kartu terkuat memimpin. Urutan kekuatan: 2, As, K, Q, J, 10 sampai 3.':'Kalahkan '+hsD(top.cs)+' ('+need+' kartu): keluarkan '+need+' kartu dengan power lebih tinggi, bentuk bebas, atau Pass. Semua pemain bebas bermain tanpa urutan.'};return}
+   (async()=>{await sleep(600+rnd(2200));while(g.hq&&!g.bomb)await sleep(300);if(ac.has(q)||g.bomb)return;
+    if(top&&!hsCan(q,need,min))act(q,null);else act(q,r1?hsBot1(q):hsBotFol(q,top))})()});
+  chk();render()})}
+function hsLeft(p){const i=P.indexOf(p);(async()=>{await sleep(600);
+ if(g.hbm&&g.hbm[i]&&g.hbk)g.hbk.fire(p);
+ while(g.hq&&!g.bomb)await sleep(300);
+ const w=g.hw&&g.hw[i];if(w&&g.hf)g.hf.act(p,w.r1?hsBot1(p):hsBotFol(p,{n:w.cnt,pw:w.min}))})()}
+function hsEnd(){const A2=P.filter(p=>!p.f),b=g.bomb;g.cur=null;g.hw={};g.hbm={};g.hq=0;g.hf=null;g.hbk=null;g.top=null;g.bst=null;hsC();
+ const fn=g.fn.filter(p=>A2.includes(p)),ix=p=>{const i=fn.indexOf(p);return i<0?99:i},srt=a=>a.sort((x,y)=>x.h.length-y.h.length||ix(x)-ix(y));
+ if(b)return[b.by,...srt(A2.filter(p=>p!=b.by&&p!=b.on)),b.on];
+ return[...fn,...srt(A2.filter(p=>!fn.includes(p)))]}
+async function hsPlay(){
+ const A2=P.filter(p=>!p.f),act=()=>A2.filter(p=>p.h.length),nx=p=>{let i=A2.indexOf(p);for(let j=0;j<A2.length;j++){i=(i+1)%A2.length;if(A2[i].h.length)return A2[i]}return null},
+ bst=pl=>pl.reduce((b,x)=>!b||hsPw(x.cs[0])>hsPw(b.cs[0])?x:b,null);
+ g.rn=1;g.top=null;g.lead=null;g.tr=[];g.bst=null;hsC();g.cur=null;
+ say('Ronde 1: semua pemain bebas mengeluarkan 1 kartu tanpa urutan. Kartu tertinggi memimpin','kocok');await sleep(1500);
+ let pl=await hsFree(act(),null,1);
+ if(g.bomb){await sleep(1600);return hsEnd()}
+ g.rv=pl;say('Semua pemain sudah mengeluarkan kartu. Lihat kartu di meja...');await sleep(3000);g.rv=null;
+ let w=bst(pl);say(w.p.n+' memimpin ronde berikutnya dengan '+hsD(w.cs),'kocok');await sleep(1600);
+ let lead=w.p.h.length?w.p:nx(w.p),t=0;
+ while(lead&&act().length>1&&t++<500){
+  g.rn++;g.top=null;g.bst=null;g.tr=[];g.lead=lead;g.hw={};hsC();say(lead.n+' memimpin ronde '+g.rn);
+  const cs=lead.bot?(await sleep(1000),hsBotLead(lead)):await ask(lead,{t:'h',cnt:0,min:-1,sel:[],txt:'Kamu memimpin ronde '+g.rn+': keluarkan kartu dengan power yang sama, berapa pun jumlahnya. Setelah itu pemain lain bebas membalas tanpa urutan.'});
+  cs.forEach(c=>lead.h.splice(lead.h.indexOf(c),1));if(!lead.h.length&&!g.fn.includes(lead))g.fn.push(lead);
+  const top={p:lead,cs,pw:hsPw(cs[0]),n:cs.length};g.top=top;g.cur=null;hsC();say(lead.n+' memimpin dengan '+hsD(cs),'kartu');await sleep(900);
+  if(top.pw==13&&await hsBombWin(lead,cs.length)){await sleep(1600);return hsEnd()}
+  const ps=act().filter(p=>p!==lead);
+  if(!ps.length)break;
+  pl=await hsFree(ps,top,0);
+  if(g.bomb){await sleep(1600);return hsEnd()}
+  if(pl.length){g.rv=[{p:lead,cs:top.cs},...pl];say('Semua pemain sudah mengeluarkan kartu. Lihat kartu di meja...');await sleep(3000);g.rv=null}
+  const all=[{p:lead,cs:top.cs},...pl].sort((a,b)=>hsPw(b.cs[0])-hsPw(a.cs[0])),wn=all[0],nl=all.find(x=>x.p.h.length);
+  say(wn.p===lead?'Tidak ada yang membalas, '+lead.n+' memenangkan ronde '+g.rn:wn.p.n+' memenangkan ronde '+g.rn+' dengan '+hsD(wn.cs));
+  lead=nl?nl.p:nx(wn.p);
+  if(!wn.p.h.length&&lead){await sleep(1000);say(wn.p.n+' kehabisan kartu, pemimpin berikutnya '+lead.n+' (kartu terbesar kedua)')}
+  await sleep(1400)}
+ return hsEnd()}
+async function runHS(){
+ ses++;scr='play';g={nc:!!cfg.nc,md:'hs',tr:[],pile:[],w:null,msg:'',res:null,sn:0,se:'',cur:null,cx:'',top:null,lead:null,rn:0,bomb:null,bst:null,fn:[],hw:{},hbm:{},hq:0,hf:null,hbk:null};
+ P.forEach(p=>Object.assign(p,{b:0,f:0,a:0,h:[]}));render();
+ await bet(1);const L=()=>P.filter(p=>!p.f);let fin=L();
+ if(L().length>1){
+  const N=L().length;let ns=1;while(Math.floor(52*ns/N)<25)ns++;const per=Math.floor(52*ns/N);
+  g.dk=[];for(let k=0;k<ns;k++)g.dk.push(...dk());sh(g.dk);
+  say('Bandar mengocok '+ns+' set kartu','kocok');await sleep(1200);
+  await dealAll(L(),per,200,p=>'Bandar membagikan kartu ke '+p.n,()=>g.dk.pop());
+  say('Tiap pemain mendapat '+per+' kartu ('+ns+' set, sisa '+(52*ns-per*N)+' kartu dibuang)','kocok');await sleep(1400);await bet(2)}
+ if(L().length>1){say('Mulai bermain!');await sleep(900);fin=await hsPlay()}
+ payout(fin);
+ const b=g.bomb;g.res.rows.forEach(r=>{if(r.p.f)return;r.r=(b&&r.p==b.by?'Pengebom':b&&r.p==b.on?'Terbom':r.r)+' · '+r.p.h.length+' kartu'});render()}
+Object.assign(A,{
+ hl:(i,p)=>{const q=P[p],w=g&&q&&((g.hw&&g.hw[p])||(g.w&&g.w.t=='h'&&g.w.pid==p&&g.w));if(!w||g.hq)return;const k=+i;if(!(k>=0&&k<q.h.length))return;const j=w.sel.indexOf(k);if(j>=0)w.sel.splice(j,1);else if(hsSel(q,w,k))w.sel.push(k);render()},
+ hk:(i,p)=>{const q=P[p];if(!g||!q||g.hq)return;const h=g.hw&&g.hw[p];if(h){if(hsVal(q,h)&&g.hf)g.hf.act(q,h.sel.map(k=>q.h[k]));return}const w=g.w;if(w&&w.t=='h'&&w.pid==p&&hsVal(q,w))ans(p,w.sel.map(k=>q.h[k]))},
+ hps:(i,p)=>{const h=g&&g.hw&&g.hw[p];if(h&&h.pass&&!g.hq&&g.hf)g.hf.act(P[p],null)},
+ hb:(i,p)=>{if(g&&g.hbm&&g.hbm[p]&&g.hbk)g.hbk.fire(P[p])},
+ hn:(i,p)=>{if(g&&g.hbm&&g.hbm[p]&&g.hbk)g.hbk.no(P[p])}
+});
+Object.assign(A,{
+ dt:(i,p)=>{const w=gw(p);if(!w||!(w.t=='d'||(w.t=='b'&&w.xm)))return;const k=+i;if(!(k>=0&&k<P[p].h.length))return;const j=w.sel.indexOf(k);if(j>=0)w.sel.splice(j,1);else w.sel.push(k);render()},
+ dx:(i,p)=>{const w=gw(p);if(!w)return;if(w.t=='d')ans(p,w.sel.slice());else if(w.t=='b'&&w.xm&&w.sel.length)ans(p,{k:'swap',ix:w.sel.slice()})},
+ gx:(i,p)=>{const w=gw(p);if(w&&w.t=='b'&&w.xc){w.xm=!w.xm;w.sel=[];render()}},
+ gs:(i,p)=>{const w=gw(p);if(w&&w.t=='b'&&w.xc)ans(p,{k:'stay'})}
+});
+Object.assign(A,{
+ fe:(i,p)=>{const q=P[p];if(g&&g.md=='f41'&&g.go&&!g.end&&q&&f4End(q))f4Stop(q)},
+ fs:(i,p)=>{const w=g&&g.w;if(w&&w.t=='f'&&w.ph=='s'&&w.pid==p&&(i=='p'||i=='d'))ans(p,i)},
+ fk:(i,p)=>{const w=g&&g.w;if(w&&w.t=='f'&&w.ph=='k'&&w.pid==p&&(i=='k'||i=='r'))ans(p,i)},
+ fx:(i,p)=>{const w=g&&g.w;if(w&&w.t=='f'&&w.ph=='x'&&w.pid==p&&+i>=0&&+i<P[p].h.length&&+i!=w.nw)ans(p,+i)}
+});
+Object.assign(A,{
+ md:i=>{if(scr=='mode'&&MI[i])cfg.md=i},
+ hp:i=>{if(scr=='chips'&&net=='h'&&!P.length){cfg.hp=+i?1:0;post('hostplay',{play:cfg.hp})}},
+ ct:()=>{if(scr=='play'&&g&&g.res&&!g.res.dead.length)({bj:runBJ,pk:runPK,uno:runUN,f41:run41,fd:runFD,hs:runHS}[cfg.md]||run)()},
+ jh:(i,p)=>{const w=g&&g.w;if(w&&w.t=='j'&&w.pid==p)ans(p,'h')},
+ js:(i,p)=>{const w=g&&g.w;if(w&&w.t=='j'&&w.pid==p)ans(p,'s')},
+ pf:(i,p)=>{if(kw(p))ans(p,{k:'fold'})},
+ pc:(i,p)=>{if(kw(p))ans(p,{k:'call'})},
+ pa:(i,p)=>{if(kw(p))ans(p,{k:'allin'})},
+ pr:(i,p)=>{if(kw(p)&&Math.floor(+i)>=1)ans(p,{k:'raise',x:Math.floor(+i)})},
+ up:(i,p)=>{const w=g&&g.w,c=w&&w.t=='u'&&!w.ms&&w.pid==p?P[p].h[+i]:0;if(c&&(w.dw<0||+i==w.dw)&&uOk(c,P[p]))ans(p,c)},
+ ux:(i,p)=>{const w=g&&g.w;if(w&&w.t=='u'&&w.pid==p&&w.dw>=0)ans(p,null)},
+ uc:(i,p)=>{const w=g&&g.w;if(w&&(w.t=='cc'||w.t=='mc')&&w.pid==p&&+i>=0&&+i<4&&(w.t=='cc'||w.cl.includes(+i)))ans(p,+i)},
+ ud:(i,p)=>{const w=g&&g.w;if(w&&w.t=='u'&&w.pid==p&&(w.dr||w.pn))ans(p,'d')},
+ um:(i,p)=>{const w=g&&g.w;if(w&&w.t=='u'&&w.pid==p&&!g.of&&w.dw<0){w.ms=!w.ms;w.sel=[];render()}},
+ ut:(i,p)=>{const w=g&&g.w;if(!w||w.t!='u'||w.pid!=p||g.of)return;const q=P[p],k=+i;if(!(k>=0&&k<q.h.length))return;const j=w.sel.indexOf(k);if(j>=0)w.sel.splice(j,1);else if(uSel(q,w,k))w.sel.push(k);render()},
+ uk:(i,p)=>{const w=g&&g.w;if(w&&w.t=='u'&&w.pid==p&&!g.of&&uVal(P[p],w))ans(p,w.sel.map(k=>P[p].h[k]))},
+ so:(i,p)=>{const q=P[p];if(q&&['pw','bt','pr'].includes(i)){q.so=i;render()}},
+ sa:(i,p)=>{const q=P[p];if(q&&(i=='d'||i=='a')){q.sx=i;render()}},
+ nc:i=>{if(scr=='chips')cfg.nc=+i?1:0},
+ cn:()=>{if(scr=='chips'&&cfg.nc)scr='mode'},
+ ur:i=>{if(scr=='mode'&&(i=='of'||i=='hs'))cfg.ur=i},
+ sk:i=>{if(scr=='mode'&&cfg.ur=='hs')cfg.sk=+i?1:0},
+ xw:i=>{if(scr=='mode'&&cfg.ur=='hs'&&[0,8,16,24].includes(+i))cfg.xw=+i}
+});
+const push=()=>{const v={};if((scr=='play'||scr=='rank')&&g)P.forEach((p,s)=>{if(p.pid>0&&!p.bot)v[p.pid]=view(s)});post('views',v)};
+
+/* ---------- Suara ---------- */
+let lsn=-1,lw=0,lr=0;
+const snd=()=>{const e=$('#sn');
+ if(e){const n=+e.dataset.n;if(lsn>=0&&n!=lsn&&e.dataset.e)sf(e.dataset.e);lsn=n}else lsn=-1;
+ const w=!!$('[data-w]');if(w&&!lw)sf('giliran');lw=w;
+ const r=$('#sr');if(r&&!lr)sf(r.dataset.v);lr=!!r};
+$('#mt').onclick=()=>{try{$('#mt').textContent=SFX.mute()?'🔇':'🔊'}catch(e){}};
+
+/* ---------- Tampilan, klik, dan sinkronisasi ---------- */
+const lvb=()=>{const e=$('#lv');if(e)e.hidden=net!='g'};
+addEventListener('pagehide',()=>{try{if(net=='h')navigator.sendBeacon('/api/close','{}');else if(net=='g')navigator.sendBeacon('/api/leave',JSON.stringify({pid:me}))}catch(e){}});
+$('#lv').onclick=()=>{if(net=='g'&&confirm('Keluar dari room? Jika permainan sedang berjalan, kamu digantikan bot.')){post('leave',{pid:me}).catch(()=>{});net=0;last='';scr='home';render();lvb()}};
+const autoAns=(p,w)=>{const t=w.t;let v;
+ if(t=='b'||t=='k')v={k:'fold'};
+ else if(t=='c')v=w.s<0?botLead(p):botFollow(p,w.s);
+ else if(t=='j')v='s';
+ else if(t=='f')v=w.ph=='s'?'d':w.ph=='k'?'r':f4Dis(p,w.nw);
+ else if(t=='d')v=[];
+ else if(t=='mc')v=uColIn(p,w.cl);
+ else if(t=='cc')v=uCol(p);
+ else if(t=='u'){if(w.pn||w.dr)v='d';else if(w.dw>=0)v=null;else{const pl=p.h.filter(c=>uOk(c,p));v=pl.length?uBot(p,pl):'d'}}
+ else if(t=='h')v=w.cnt?hsBotFol(p,{n:w.cnt,pw:w.min}):w.r1?hsBot1(p):hsBotLead(p);
+ else if(t=='bm')v=1;
+ else return;
+ ans(P.indexOf(p),v)};
+const morph=(a,b,root)=>{
+ if(!root){for(const t of[...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);for(const t of[...b.attributes])if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value)}
+ const bc=b.childNodes;
+ for(let i=0;i<bc.length;i++){const x=a.childNodes[i],y=bc[i];
+  if(!x){a.appendChild(y.cloneNode(true));continue}
+  if(x.nodeType==1&&y.nodeType==1&&x.tagName==y.tagName){if(x.outerHTML!=y.outerHTML)morph(x,y)}
+  else if(x.nodeType==3&&y.nodeType==3){if(x.nodeValue!=y.nodeValue)x.nodeValue=y.nodeValue}
+  else a.replaceChild(y.cloneNode(true),x)}
+ while(a.childNodes.length>bc.length)a.removeChild(a.lastChild)},
+setApp=h=>{const t=document.createElement('div');t.innerHTML=h;morph($('#app'),t,1)};
+const keepScroll=fn=>{const m=$('.mh'),st=m?m.scrollTop:0,y=window.scrollY;fn();const m2=$('.mh');if(m2)m2.scrollTop=st;window.scrollTo(0,y)};
+const keepCr=fn=>{const e=$('#cr'),v=e?e.value:null,fc=!!e&&document.activeElement===e;fn();const e2=$('#cr');if(e2&&v){e2.value=v;crp();if(fc){e2.focus();try{e2.setSelectionRange(v.length,v.length)}catch(x){}}}};
+const render=()=>{if(net=='g')return;const ci=$('#ci'),cv=ci?ci.value:null;keepCr(()=>keepScroll(()=>setApp(view(hsx()))));const c2=$('#ci');if(c2&&cv!==null){c2.value=cv;cip()}snd();if(net=='h')push()};
+const hlq=id=>{const el=$('#'+id);if(!el)return;const v=el.value===''?NaN:Math.floor(+el.value);document.querySelectorAll('[data-fill][data-to="'+id+'"]').forEach(b=>b.classList.toggle('sel',b.dataset.fill!==''&&+b.dataset.fill===v))};
+const crp=cl=>{const el=$('#cr'),h=$('#crh');if(!el||!h)return;const n=Math.floor(+el.value),d=+el.dataset.d,b=+el.dataset.b;
+ h.textContent=(n>=1?(n>=+el.max?'Jumlah ini sama dengan all in. ':(d?'Call '+f(d)+' + ':'')+'raise '+f(n)+' = keluar '+f(d+n)+' chip, taruhanmu jadi '+f(b+d+n)+'. ')+'Tekan Konfirmasi Raise untuk mengirim.':'Isi jumlah raise, lalu tekan Konfirmasi Raise.')+(cl?' Sudah maksimal, untuk semua chip pakai All in.':'')};
+const ckp=cl=>{const el=$('#ck'),h=$('#ckh');if(!el||!h)return;hlq('ck');const n=Math.floor(+el.value);if(n>=1&&n<=25){cfg.k=n;h.textContent=''}else h.textContent='Isi jumlah kartu 1 sampai 25.';if(cl)h.textContent+=' Sudah mencapai batas 25.'};
+const cip=cl=>{const el=$('#ci'),h=$('#cih');if(!el||!h)return;hlq('ci');const n=Math.floor(+el.value);h.textContent=(n>=10&&n<=5000000?'Tiap pemain mulai dengan '+f(n)+' chip.':'Isi jumlah chip 10 sampai 5.000.000.')+(cl?' Sudah mencapai batas 5.000.000.':'')};
+document.addEventListener('click',e=>{const ad=e.target.closest('[data-add],[data-fill]');if(ad){const el=$('#'+(ad.dataset.to||'cr'));if(el){const cap=Math.max(1,+el.dataset.cap),a=ad.dataset.add;let v=a!=null?(Math.floor(+el.value)||0)+ +a:Math.floor(+ad.dataset.fill)||'';const cl=v!==''&&v>cap;if(v!=='')v=Math.min(cap,v);el.value=v;sf(v===''||el.id=='ck'?'klik':'chip');({ci:cip,ck:ckp,pr:prp}[el.id]||crp)(cl)}return}
+ const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;let i=t.dataset.i;
+ if((a=='fo'||a=='pf')&&!confirm('Yakin ingin mundur?'+(+t.dataset.loss>0?' Kamu akan kehilangan '+f(t.dataset.loss)+' chip dari taruhanmu.':'')))return;
+ if(a=='fe'&&!confirm('Akhiri permainan sekarang? Semua kartu akan dibuka.'))return;
+ if(a=='st'){const el=$('#ck');if(el){const n=Math.floor(+el.value);if(!(n>=1&&n<=25)){const h=$('#ckh');if(h)h.textContent='Jumlah kartu harus 1 sampai 25.';el.focus();return}cfg.k=n}}
+ if(a=='cs'){const el=$('#ci'),n=el?Math.floor(+el.value):NaN;
+  if(!(n>=10&&n<=5000000)){const h=$('#cih');if(h)h.textContent='Jumlah chip harus 10 sampai 5.000.000.';if(el)el.focus();return}
+  i=n}
+ if(a=='pr'){const el=$('#pr');if(!el)return;const n=Math.floor(+el.value);
+  if(!(n>=+el.dataset.m||n>=+el.max)){const h=$('#prh');if(h)h.textContent='Raise minimal '+f(+el.dataset.m)+' chip di atas call, atau pilih All in.';el.focus();return}
+  i=Math.min(n,+el.max)}
+ if(a=='cr'){const el=$('#cr'),n=el?Math.floor(+el.value):NaN;
+  if(!(n>=1)){const h=$('#crh');if(h)h.textContent='Masukkan jumlah raise minimal 1 chip.';if(el)el.focus();return}
+  i=Math.min(n,+el.max)}
+ if(net=='g'){if(a=='lv'){post('leave',{pid:me});net=0;last='';scr='home';render();lvb();return}post('act',{pid:me,a,i});return}
+ if(A[a]){A[a](i,0);if(!GA.includes(a))sf('klik');render()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='cr'||e.target.id=='ci'||e.target.id=='pr')){const b=$(e.target.id=='cr'?'[data-a=cr]':e.target.id=='pr'?'[data-a=pr]':'[data-a=cs]');if(b)b.click()}});
+document.addEventListener('input',e=>{if(e.target.id=='cr')crp();else if(e.target.id=='ci')cip();else if(e.target.id=='ck')ckp();else if(e.target.id=='pr')prp()});
+setInterval(async()=>{try{lvb();
+ if(net=='h'){const l=await get('lobby'),q=await get('inbox');
+  if(JSON.stringify(l.names)!=JSON.stringify(nm)){nm=l.names;P.forEach(p=>{if(p.pid>0&&!p.left&&!nm[p.pid]){p.left=1;p.bot=1;p.n+=' (keluar)';if(g&&g.w&&g.w.pid==P.indexOf(p))autoAns(p,g.w);if(g&&g.bw&&g.bw[P.indexOf(p)])autoAns(p,g.bw[P.indexOf(p)]);if(g&&g.md=='hs')hsLeft(p)}});if(scr!='play')render()}
+  q.forEach(x=>{const k=P.findIndex(p=>p.pid==x.pid);if(scr=='play'&&g&&k>=0&&GA.includes(x.a))A[x.a](x.i,k)})}
+ else if(net=='g'){const d=await get('view?pid='+me),k=JSON.stringify(d);if(net!='g')return;
+  if(!d.names[me]){net=0;err='Room sudah ditutup atau diganti oleh host.';scr='home';render();return}
+  if(k!=last){last=k;const ht=d.html||`<h1>♠ Minuman ♦</h1><div class="p">Kamu ${d.names[me]||''}. Menunggu host memulai permainan.<br>Di room: ${d.names.filter((n,i)=>n&&(i>0||d.hp)).join(', ')}<br><button class="o" data-a="lv">Keluar dari room</button></div>`;keepCr(()=>keepScroll(()=>setApp(ht)));snd()}}
+}catch(e){}},700);
+get('lobby').then(d=>{srv=Array.isArray(d.names);render()}).catch(()=>{});
+render();
+</script></body></html>
